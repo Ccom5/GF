@@ -454,7 +454,7 @@
                   <p>
                     Antes de tocar un número se congelaron las fuentes: <code>freeze_sources.py</code> calcula SHA-256,
                     tamaño y fecha de modificación de los archivos del corpus (excluye <code>.git</code>,
-                    <code>.obsidian</code>, <code>.workbuddy-ai</code>, <code>KiCad</code>,
+                    <code>.obsidian</code>, carpetas de configuración y metadatos del entorno, <code>KiCad</code>,
                     <code>kicad_validacion_2d</code>, <code>respaldos</code>, <code>respaldo</code>,
                     <code>biblioteca</code> y la propia carpeta <code>PAPER_CASO</code>). El resultado son
                     <strong>119 archivos</strong>: 80 de COD v1 y 39 de COD-V2. Ninguna afirmación del artículo se cita
@@ -1340,12 +1340,12 @@
 
                   <h3>5.1 El embudo de fallos</h3>
                   <p>
-                    La figura 3 resume el recorrido en cuatro niveles. <strong>Nivel 0 — la idea original:</strong>
+                    El embudo de fallos recorre cuatro niveles. <strong>Nivel 0 — la idea original:</strong>
                     una estructura pasiva de geometría fija ejecuta una operación no asociativa; cae por F2, porque una
                     red pasiva es un operador lineal y la composición de operadores lineales es asociativa (residual
                     1,2×10⁻¹⁶). <strong>Nivel 1 — los rescates:</strong> octoniones y tres portadoras (caen por
                     aritmética y por Artin), RF-MEMS en vuelo (3–5 órdenes), lectura QND a 300 K (≈ 2.600
-                    fotones/modo), Lorenz con red pasiva (lineal vs no lineal), figuras generadas por IA (no hay
+                    fotones/modo), Lorenz con red pasiva (lineal vs no lineal), figuras (no hay
                     medición), novedad amplia (anticipada). <strong>Nivel 2 — nodo bilineal y cascada:</strong> el
                     mezclador mueve la banda; r³; O(ε²); −8,5 dB/nodo; colapso en L = 5; activo con 768 mezcladores a
                     12 nodos; 64 productos por nodo; la línea base LTI iguala en estacionario. <strong>Nivel 3 — la
@@ -1431,12 +1431,12 @@
 
                   <figure class="figura">
                     <img
-                      src="/img/tecnica/cod-hero.svg"
-                      alt="Ilustración abstracta de ondas estacionarias sobre una guía de ondas, tema oscuro"
+                      src="/img/tecnica/guiaonda-cod.png"
+                      alt="Esquema representativo de arquitectura COD en guía de ondas 3D: implementación topológica de unidades Oct-IT con acopladores de modo y sensado por proximidad"
                       style="width: 100%; height: auto" />
                     <figcaption>
-                      Figura 3 (emblema). Ondas estacionarias sobre una guía: la metáfora del nivel 0 del embudo.
-                      Generada por <code>figuras_paper.py</code>.
+                      Figura 3 (emblema). Esquema representativo de la arquitectura COD en guía de ondas 3D: la
+                      metáfora del nivel 0 del embudo.
                     </figcaption>
                   </figure>
 

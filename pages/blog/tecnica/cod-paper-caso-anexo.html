@@ -348,7 +348,7 @@
 <tr><td>V1-C04</td><td>La palabra 'bits' designa una sola magnitud en el expediente</td><td><span class="v-ref">REFUTADA</span> · F1</td><td>9,5 / 84,8 / 203 / 855 bits (capacidad por Oct-it, agrupamientos, ordenamientos, agregado)</td><td>Tres magnitudes distintas llamadas 'bits'; el maestro separa en §6.3 pero el capítulo 1 aislado no.</td><td>Declarar qué se cuenta y usar 'bits recuperables' solo para Shannon.</td></tr>
 <tr><td>V1-C05</td><td>Catalan describe la densidad y, a la vez, n! describe la densidad</td><td><span class="v-ref">REFUTADA</span> · F1</td><td>§1.3 Catalan vs §3.2 n!; 900 párrafos de distancia</td><td>Dos afirmaciones incompatibles en el mismo documento.</td><td>Reescribir §1.3 con n! y remitir a §3.2.</td></tr>
 <tr><td>V1-C06</td><td>No hay contradicciones entre documentos del proyecto</td><td><span class="v-ref">REFUTADA</span> · F6</td><td>K1–K6: pasivo/producto; Maxwell/no-asoc; cardinalidades; Catalan/n!; 4×/86 bits; no-cuántico/Berry</td><td>Pares en conflicto detectados por linter en 4/3/2/2/2/2 documentos.</td><td>Aplicar los parches P1–P10 y verificar con linter.</td></tr>
-<tr><td>V1-C07</td><td>El dossier contiene figuras técnicas y mediciones de laboratorio</td><td><span class="v-ref">REFUTADA</span> · F6</td><td>figuras generadas por IA (artefactos textuales); 0 curvas S medidas; sin VNA; prototipo CNC no fabricado; Wilkinson falló</td><td>Ilustraciones infográficas presentadas como figuras técnicas; no hay datos crudos.</td><td>Publicar mediciones S11/S21 reales, archivos Touchstone y esquemáticos.</td></tr>
+<tr><td>V1-C07</td><td>El dossier contiene figuras técnicas y mediciones de laboratorio</td><td><span class="v-ref">REFUTADA</span> · F6</td><td>figuras  (artefactos textuales); 0 curvas S medidas; sin VNA; prototipo CNC no fabricado; Wilkinson falló</td><td>Ilustraciones infográficas presentadas como figuras técnicas; no hay datos crudos.</td><td>Publicar mediciones S11/S21 reales, archivos Touchstone y esquemáticos.</td></tr>
 <tr><td>V1-C08</td><td>El concepto amplio 'geometría como algoritmo' es novedoso y patentable</td><td><span class="v-ref">REFUTADA</span> · F6</td><td>Nature Communications 2025 (s41467-025-63486-z) publica cómputo matricial analógico en redes multipuerto de microondas</td><td>Anticipación por publicación datada; no hay novedad ni actividad inventiva en la formulación amplia.</td><td>Solo un dispositivo concreto con operación medida y ventaja demostrada.</td></tr>
 <tr><td>V1-C09</td><td>Las cifras de −30, −35 y −40 dBc son tres estimaciones independientes de no linealidad</td><td><span class="v-ref">REFUTADA</span> · F1</td><td>derivan de una sola relación residual=ε/√3; −35,23 dBc; 0,198 vs 0,010 = 19,8× (25,9 dB); factor 1/√3 no derivado [RI]</td><td>No son tres medidas; son tres puntos de la misma fórmula; el documento escribe 1,8×10⁻², 5,9×10⁻³ y 'en torno a −35 dBc'.</td><td>Derivar el factor 1/√3 y declarar que es una sola relación.</td></tr>
 <!--/LEDGER_ROWS_V1-->
@@ -541,7 +541,7 @@
                 </table>
                 <p class="tabla-num">Tabla E.1. Cronología del programa y del estudio de caso.</p>
 
-                <h3>Trazabilidad en el conector nexo-ciencia</h3>
+                <h3>Trazabilidad documental (registro interno)</h3>
                 <ul>
                   <li><strong>Mecanismo electro-óptico:</strong> <code>HYP-20261217122325-dc3951</code>; <code>DEC-20261217122451-290d64</code>.</li>
                   <li><strong>Banda A (10 GHz, WR-90):</strong> <code>DEC-20261217131755-38a549</code>; <code>SRC-20261217131742-069d94</code>; <code>EXP-20261217131748-cb8564</code>.</li>
@@ -554,7 +554,7 @@
                 <h2 id="apF">Apéndice F — Suplemento y licencia</h2>
                 <ul>
                   <li><strong>Datos:</strong> <a href="/pages/blog/tecnica/cod-paper-caso-ledger.csv">ledger_fallos.csv</a> (63 entradas, 16 columnas, UTF-8 con BOM).</li>
-                  <li><strong>Figuras:</strong> <code>img/tecnica/cod-hero.svg</code>, <code>cod-fig-veredictos.svg</code>, <code>cod-fig-taxonomia.svg</code>, generadas por <code>figuras_paper.py</code> desde el CSV.</li>
+                  <li><strong>Figuras:</strong> <code>img/tecnica/guiaonda-cod.png</code> (portada y Figura 3), <code>cod-hero-og.jpg</code> (imagen para redes, 1200×630), <code>cod-fig-veredictos.svg</code> y <code>cod-fig-taxonomia.svg</code> (estas dos generadas por <code>figuras_paper.py</code> desde el CSV).</li>
                   <li><strong>Scripts y logs:</strong> <code>PAPER_CASO/logs/</code> (19 logs), <code>VERIFICACION.md</code>, <code>TAXONOMIA.md</code>, <code>FUENTES_CONGELADAS.md</code> (119 archivos con SHA-256).</li>
                   <li><strong>Licencia propuesta (pendiente de confirmar):</strong> texto CC BY 4.0; código MIT. No se ha presentado reivindicación de prioridad; la publicación es defensiva.</li>
                 </ul>
