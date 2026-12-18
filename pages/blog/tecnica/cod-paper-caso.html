@@ -1,0 +1,1755 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Geometría no es computación: anatomía de un camino no viable (COD / COD-V2) | RESONANCIAS</title>
+    <meta name="description" content="Estudio de caso cuantitativo del programa COD (Computación Ondulatoria Difusa): 63 afirmaciones y cálculos extraídos, 19 scripts re-ejecutados y una taxonomía de fallos. La idea original cae por linealidad; lo que sobrevive es un IFM fotónico condicional, sus umbrales y un método." />
+
+    <!-- URL Canónica -->
+    <link rel="canonical" href="https://resonancias.pages.dev/pages/blog/tecnica/cod-paper-caso.html" />
+
+    <!-- SEO y Accesibilidad -->
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="COD — Computación Ondulatoria Difusa" />
+    <meta name="keywords" content="computacion ondulatoria difusa, COD, COD-V2, resultado negativo, estudio de caso, redes LTI, no-asociatividad, bilinealidad, fotónica de microondas, IFM, metodología, resonancias" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Geometría no es computación: anatomía de un camino no viable (COD / COD-V2) | RESONANCIAS" />
+    <meta property="og:description" content="63 afirmaciones y cálculos extraídos de COD y COD-V2, 19 scripts re-ejecutados, una taxonomía de fallos y lo que sobrevive: un IFM fotónico condicional, sus umbrales y un método." />
+    <meta property="og:image" content="https://resonancias.pages.dev/img/tecnica/cod-hero-og.jpg" />
+    <meta property="og:image:secure_url" content="https://resonancias.pages.dev/img/tecnica/cod-hero-og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Esquema representativo de arquitectura COD en guía de ondas 3D: implementación topológica de unidades Oct-IT con acopladores de modo y sensado por proximidad" />
+    <meta property="og:url" content="https://resonancias.pages.dev/pages/blog/tecnica/cod-paper-caso.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="RESONANCIAS" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="article:published_time" content="2026-12-17T00:00:00-03:00" />
+    <meta property="article:author" content="COD — Computación Ondulatoria Difusa" />
+    <meta property="article:section" content="Técnica" />
+    <meta property="article:tag" content="Computación Ondulatoria Difusa" />
+    <meta property="article:tag" content="resultado negativo" />
+    <meta property="article:tag" content="fotónica de microondas" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Geometría no es computación: anatomía de un camino no viable (COD / COD-V2) | RESONANCIAS" />
+    <meta name="twitter:description" content="Estudio de caso cuantitativo del programa COD: 63 entradas, 40 refutadas, 2 imposibles, 5 inviables, 1 no medida y 15 que sobreviven. La tesis original no está entre las 15." />
+    <meta name="twitter:image" content="https://resonancias.pages.dev/img/tecnica/cod-hero-og.jpg" />
+    <meta name="twitter:image:alt" content="Esquema representativo de arquitectura COD en guía de ondas 3D: implementación topológica de unidades Oct-IT" />
+    <meta name="twitter:site" content="@resonancias" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.png" type="image/png" />
+
+    <!-- Estilos -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/assets/css/estilos.css" />
+
+    <!-- Scripts -->
+    <script src="/assets/js/main.js" defer></script>
+
+    <!-- Estilos responsivos para el layout del artículo -->
+    <style>
+      @media (max-width: 768px) {
+        .article-layout {
+          flex-direction: column !important;
+          gap: var(--spacing-lg) !important;
+        }
+        .image-card {
+          position: relative !important;
+          top: auto !important;
+          width: 100% !important;
+          min-width: auto !important;
+          margin-bottom: var(--spacing-lg) !important;
+        }
+      }
+
+      /* Fix for content overflow */
+      .md-obsidian {
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        max-width: 100%;
+      }
+
+      .md-obsidian img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        display: block;
+        margin: var(--spacing-md) auto;
+      }
+
+      .md-obsidian table {
+        width: 100%;
+        display: block;
+        overflow-x: auto;
+        border-collapse: collapse;
+        margin: var(--spacing-lg) 0;
+      }
+
+      /* Horizontal view and smaller screen fixes */
+      @media (max-width: 1024px) {
+        .content-card {
+          margin: var(--spacing-md) !important;
+          padding: var(--spacing-md) !important;
+          max-width: calc(100% - 2 * var(--spacing-md)) !important;
+        }
+
+        .article-content {
+          width: 100%;
+          min-width: 0;
+        }
+      }
+    </style>
+    <style>
+      /* Markdown incrustado desde Obsidian */
+      .md-obsidian h1,
+      .md-obsidian h2,
+      .md-obsidian h3,
+      .md-obsidian h4,
+      .md-obsidian h5,
+      .md-obsidian h6 {
+        margin-top: 1.6em;
+        margin-bottom: 0.6em;
+        line-height: 1.3;
+      }
+
+      .md-obsidian p {
+        margin: 0.9em 0;
+        line-height: 1.75;
+      }
+
+      .md-obsidian ul,
+      .md-obsidian ol {
+        margin: 0.9em 0 0.9em 1.6em;
+      }
+
+      .md-obsidian li {
+        margin: 0.4em 0;
+      }
+
+      .md-obsidian blockquote {
+        margin: 1.2em 0;
+        padding-left: 1em;
+        border-left: 3px solid var(--color-secondary);
+        color: var(--color-neutral);
+        font-style: italic;
+      }
+
+      .md-obsidian hr {
+        margin: 2em 0;
+        border: none;
+        border-top: 1px solid var(--color-mid);
+      }
+
+      /* Figuras y notas del paper */
+      .md-obsidian figure.figura {
+        margin: 1.8em 0;
+        padding: 0;
+      }
+      .md-obsidian figure.figura img {
+        margin: 0 auto 0.4em auto;
+        border: 1px solid var(--color-mid);
+      }
+      .md-obsidian figcaption {
+        font-size: 0.88em;
+        color: var(--color-neutral);
+        text-align: center;
+        line-height: 1.5;
+      }
+      .md-obsidian .abstract {
+        background: var(--color-primary);
+        border-radius: 10px;
+        padding: 1.2em 1.4em;
+        margin: 1.2em 0;
+        font-size: 0.97em;
+        line-height: 1.7;
+      }
+      .md-obsidian .nota {
+        border-left: 3px solid var(--color-secondary);
+        background: #faf6f1;
+        padding: 0.9em 1.1em;
+        margin: 1.2em 0;
+        font-size: 0.95em;
+      }
+      .md-obsidian .tabla-num {
+        font-size: 0.86em;
+        color: var(--color-neutral);
+        margin-top: -0.6em;
+        margin-bottom: 1.2em;
+      }
+      .md-obsidian code {
+        font-size: 0.9em;
+        background: #f3efe9;
+        padding: 0.1em 0.35em;
+        border-radius: 4px;
+      }
+      .md-obsidian .anexo-cta {
+        display: block;
+        margin: 1.6em 0;
+        padding: 1.1em 1.3em;
+        border: 1px solid var(--color-secondary);
+        border-radius: 10px;
+        background: #fdf8f2;
+        color: var(--color-dark);
+        text-decoration: none;
+      }
+      .md-obsidian .anexo-cta strong {
+        color: var(--color-secondary);
+      }
+      .md-obsidian .verdict {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "headline": "Geometría no es computación: anatomía de un camino no viable (COD / COD-V2)",
+        "description": "Estudio de caso cuantitativo del programa COD (Computación Ondulatoria Difusa): 63 afirmaciones y cálculos extraídos, 19 scripts re-ejecutados y una taxonomía de fallos. La idea original cae por linealidad; lo que sobrevive es un IFM fotónico condicional, sus umbrales y un método.",
+        "image": "https://resonancias.pages.dev/img/tecnica/cod-hero-og.jpg",
+        "datePublished": "2026-12-17",
+        "dateModified": "2026-12-17",
+        "inLanguage": "es",
+        "author": {
+          "@type": "Person",
+          "name": "COD — Computación Ondulatoria Difusa"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "RESONANCIAS",
+          "url": "https://resonancias.pages.dev/"
+        },
+        "url": "https://resonancias.pages.dev/pages/blog/tecnica/cod-paper-caso.html",
+        "mainEntityOfPage": "https://resonancias.pages.dev/pages/blog/tecnica/cod-paper-caso.html",
+        "keywords": "Computación Ondulatoria Difusa, COD, COD-V2, resultado negativo, estudio de caso, redes LTI, no-asociatividad, bilinealidad, fotónica de microondas, IFM, metodología",
+        "isPartOf": {
+          "@type": "Blog",
+          "name": "RESONANCIAS — Técnica",
+          "url": "https://resonancias.pages.dev/pages/blog/tecnica/Tecnica.html"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Header + menú -->
+    <div id="header"></div>
+    <div id="side-menu"></div>
+
+    <script src="/assets/js/includes.js"></script>
+    <script src="/assets/js/back-to-top.js" defer></script>
+
+    <!-- Skip to main content -->
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <!-- Overlay para menú -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <section class="works-hero" style="
+        margin-top: 0 !important;
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url(&quot;/img/tecnica/guiaonda-cod.png&quot;);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        color: var(--color-light);
+        padding: var(--spacing-3xl) 0;
+        text-align: center;
+        min-height: 400px;
+        display: flex;
+        align-items: center;
+      ">
+      <div class="container">
+        <h2
+          style="
+            font-size: var(--font-size-4xl);
+            margin-bottom: var(--spacing-lg);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+          ">
+          Computación Ondulatoria Difusa
+        </h2>
+        <p
+          style="
+            font-size: var(--font-size-xl);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+          ">
+          Anatomía cuantitativa de un camino no viable
+        </p>
+      </div>
+    </section>
+
+    <!-- Contenido principal -->
+    <main id="main-content" role="main">
+      <!-- Artículo principal -->
+      <div class="content-card">
+        <article class="blog-post" style="padding: var(--spacing-2xl) 0">
+          <div class="container" style="max-width: 800px; margin: 0 auto">
+            <!-- Header del artículo -->
+            <header class="post-header" style="text-align: center; margin-bottom: var(--spacing-2xl)">
+              <h1 style="font-size: var(--font-size-3xl); color: var(--color-dark); margin-bottom: var(--spacing-lg)">
+ COD — Computación Ondulatoria Difusa              </h1>
+              <div
+                class="post-meta"
+                style="
+                  display: flex;
+                  justify-content: center;
+                  gap: var(--spacing-lg);
+                  color: var(--color-neutral);
+                  font-size: var(--font-size-sm);
+                  flex-wrap: wrap;
+                ">
+                <span>· COD — Computación Ondulatoria Difusa</span>
+                <span>· 17/12/2026</span>
+                <span>· Borrador F4 (ES)</span>
+              </div>
+            </header>
+            <div class="article-layout" style="display: flex; gap: var(--spacing-xl); align-items: flex-start">
+              <div class="article-content" style="flex: 1; line-height: 1.5; color: var(--color-dark)">
+                <div
+                  id="intro-paragraph"
+                  class="md-obsidian"
+                  style="
+                    font-size: var(--font-size-lg);
+                    margin-bottom: var(--spacing-2xl);
+                    color: var(--color-warm);
+                    position: relative;
+                  ">
+                  <!-- Insertar contenido aquí -->
+
+                  <div class="abstract">
+                    <strong>Resumen.</strong> Entre 2025 y 2026, el programa COD (Computación Ondulatoria Difusa)
+                    intentó demostrar que una estructura electromagnética pasiva, de geometría fija, podía ejecutar
+                    una operación no asociativa sobre señales RF: que la agrupación (A·B)·C frente a A·(B·C) fuera la
+                    prestación. Este artículo es un estudio de caso cuantitativo de ese camino. Congela 119 documentos
+                    con SHA-256, extrae 63 afirmaciones y cálculos, re-ejecuta 19 scripts (17 con salida limpia) y
+                    clasifica cada entrada con un veredicto y una categoría de fallo. El resultado: 40 entradas se
+                    refutan por aritmética, teorema o contradicción interna; 2 son imposibles bajo las hipótesis
+                    declaradas; 5 son inviables por presupuesto; 1 no se midió; 15 sobreviven como condiciones,
+                    umbrales o herramientas. La tesis original no está entre las 15. Lo que queda es un medidor
+                    instantáneo de frecuencia (IFM) fotónico condicional, sus umbrales y un método. El artículo aporta
+                    la taxonomía F1–F6, el embudo de cuatro niveles, una tabla de umbrales reutilizables y una lista de
+                    verificación de diez reglas. No es una polémica ni una confesión: es un mapa de dónde chocó cada
+                    capa y qué condición exacta reabriría cada puerta.
+                    <br /><br />
+                    <strong>Palabras clave:</strong> computación ondulatoria analógica, resultado negativo, estudio de
+                    caso, redes LTI, no-asociatividad, bilinealidad, fotónica de microondas, IFM, metodología.
+                  </div>
+
+                  <h2 id="s1">1. Introducción</h2>
+
+                  <h3>1.1 La idea original</h3>
+                  <p>
+                    El punto de partida de COD puede escribirse en una sola frase, y conviene citarla literalmente
+                    porque todo el artículo se ordena alrededor de ella:
+                  </p>
+                  <blockquote>
+                    Una estructura electromagnética pasiva, de geometría fija, ejecuta una operación no asociativa
+                    sobre señales RF; la agrupación (A·B)·C frente a A·(B·C) es la prestación.
+                  </blockquote>
+                  <p>
+                    De esa frase se derivaban tres promesas: que la <em>geometría</em> podía hacer de operador; que el
+                    resultado de la operación dependía del <em>orden de agrupamiento</em> y no solo del orden de los
+                    operandos; y que esa dependencia era una <em>prestación computacional</em> —un servicio que un
+                    circuito pasivo ofrecía y un procesador digital no—. El programa se organizó en dos etapas: COD
+                    (v1), con un dossier extenso y un prototipo en guía de ondas, y COD-V2 (v2), una refundación con
+                    pre-registro, triage explícito y una variante RF-óptica. El 17 de diciembre de 2026 el programa
+                    registró su decisión de cierre: ningún caso de uso exigía la no-asociatividad y la utilidad del
+                    resto era pobre.
+                  </p>
+
+                  <h3>1.2 Por qué un caso negativo es útil</h3>
+                  <p>
+                    Un camino que no es viable deja, si se documenta con números, más información que un camino que
+                    solo se anuncia. Quien llegue después puede evitar el mismo recorrido, o tomarlo con otra forma de
+                    verlo, sabiendo exactamente <em>dónde</em> chocó y <em>qué</em> haría falta para reabrirlo. Por eso
+                    este artículo no se limita a decir «no funciona»: para cada afirmación caída registra la cita, el
+                    número o teorema que la refuta, el mecanismo del fallo y la condición que la reabriría. Y por eso
+                    incluye, con el mismo cuidado, lo que sí sobrevive.
+                  </p>
+
+                  <h3>1.3 Pregunta y aportes</h3>
+                  <p>
+                    La pregunta que responde el artículo es: <em>¿por qué este camino no pudo sostener su idea
+                    original y qué queda de él?</em> Los aportes son cuatro:
+                  </p>
+                  <ol>
+                    <li>
+                      <strong>Un dossier de fallos</strong> de 63 entradas extraídas de ambos corpus, con cita,
+                      veredicto, categoría, número clave, mecanismo, fuente y reapertura
+                      (<code>ledger_fallos.csv</code>, reproducido íntegro en el apéndice A).
+                    </li>
+                    <li>
+                      <strong>Una taxonomía de fallos F1–F6 y un embudo de cuatro niveles</strong> que muestran que el
+                      40 % de las entradas son límites de presupuesto, pero la tesis muere antes, en un límite
+                      algebraico.
+                    </li>
+                    <li>
+                      <strong>Umbrales reutilizables</strong> para cualquier propuesta de cómputo analógico
+                      RF/fotónico: ε ≤ 2,55 %, aislamiento ≥ 25,84 dBc, X<sub>min</sub>/X<sub>go</sub>/X<sub>ref</sub>,
+                      Y<sub>go</sub>/Y<sub>max</sub>, márgenes de fase, límites de V<sub>pp</sub> y de control.
+                    </li>
+                    <li>
+                      <strong>Una lista de verificación de diez reglas</strong>, cada una con su ejemplo tomado del
+                      caso, para que otra investigación no repita el camino.
+                    </li>
+                  </ol>
+
+                  <h3>1.4 Hoja de ruta</h3>
+                  <p>
+                    La sección 2 describe el caso, el corpus congelado y el método. La sección 3 fija el piso teórico:
+                    lo que cualquier propuesta debe satisfacer antes de dibujar una sola guía. La sección 4 es el
+                    catálogo de fallos, en seis bloques (álgebra y geometría; tiempo y conmutación; electromagnetismo y
+                    potencia; nodo bilineal y cascada; variante RF-óptica; información y lenguaje). La sección 5
+                    presenta el embudo y lo que sobrevive. La sección 6 analiza por qué falló el camino, la 7 extrae
+                    las lecciones, la 8 declara los límites y la 9 concluye. Los apéndices A–E (tabla maestra de
+                    fallos, contradicciones, reproducibilidad, glosario y trazabilidad) están en una página anexa.
+                  </p>
+
+                  <h2 id="s2">2. Caso y método</h2>
+
+                  <h3>2.1 Cronología</h3>
+                  <p>
+                    El programa pasó por cuatro capas y cada una chocó con un límite cuantificable:
+                  </p>
+                  <ol>
+                    <li>
+                      <strong>COD v1 — geometría pasiva.</strong> Dossier maestro, álgebra de octoniones, guía de ondas
+                      de 75×75 mm (o 68,33 mm rellena con Rogers), PCB microstrip en su interior, divisor Wilkinson,
+                      placas KiCad y simulaciones openEMS. La idea: la asimetría de la geometría materializa la
+                      no-asociatividad. La auditoría independiente (<code>informe_auditoria_COD_v4.md</code>),
+                      <code>B1_auditoria_fundamentos.md</code>, <code>B2_contradicciones.md</code> y
+                      <code>analisis_matematico_v4/informe.md</code> midieron el núcleo: residual de superposición
+                      1,2×10⁻¹⁶; «el núcleo, tal como está descrito, es un filtro».
+                    </li>
+                    <li>
+                      <strong>Rescates.</strong> Octoniones y tres portadoras; conmutación RF-MEMS durante el tránsito
+                      de la onda; lectura cuántica QND a 300 K; emulación de Lorenz con red pasiva. Cada rescate
+                      añadió una capa y cada capa chocó con un teorema, una escala o la termodinámica.
+                    </li>
+                    <li>
+                      <strong>COD-V2 — refundación y triage.</strong> Triage C1–C4, «una sola voz», cuatro hechos de
+                      partida (T0), tabla de Fano (T0c), lector homodino (T0d), elección de banda (T0e), techo T1. La
+                      no-asociatividad se traslada al nodo bilineal.
+                    </li>
+                    <li>
+                      <strong>Variante RF-óptica.</strong> T0b (fotodiodo bilineal, WDM, fase), T0f (mecanismo
+                      electro-óptico MZM LiNbO₃), T0g (separación datos/control), T1b (presupuesto 10/100 mW) y T5
+                      (go/no-go). El 17-12-2026 se cierra: IFM fotónico condicional como único caso con cliente; T4
+                      (línea base digital) no ejecutado.
+                    </li>
+                  </ol>
+
+                  <h3>2.2 Corpus congelado</h3>
+                  <p>
+                    Antes de tocar un número se congelaron las fuentes: <code>freeze_sources.py</code> calcula SHA-256,
+                    tamaño y fecha de modificación de los archivos del corpus (excluye <code>.git</code>,
+                    <code>.obsidian</code>, <code>.workbuddy-ai</code>, <code>KiCad</code>,
+                    <code>kicad_validacion_2d</code>, <code>respaldos</code>, <code>respaldo</code>,
+                    <code>biblioteca</code> y la propia carpeta <code>PAPER_CASO</code>). El resultado son
+                    <strong>119 archivos</strong>: 80 de COD v1 y 39 de COD-V2. Ninguna afirmación del artículo se cita
+                    contra otra versión. La tabla 1 resume las fuentes que más peso tienen.
+                  </p>
+
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Documento fuente</th>
+                        <th>Qué aporta</th>
+                        <th>Sección</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>COD/informe_auditoria_COD_v4.md</code></td>
+                        <td>Auditoría independiente: núcleo, diferenciación, viabilidad; bloques MEMS, guía, Beer-Lambert, QND, Lorenz</td>
+                        <td>2, 4.2–4.3, 6</td>
+                      </tr>
+                      <tr>
+                        <td><code>COD/investigacion/B1_auditoria_fundamentos.md</code></td>
+                        <td>10 veredictos algebraicos (A1–G); 5 caen, 5 sobreviven</td>
+                        <td>4.1</td>
+                      </tr>
+                      <tr>
+                        <td><code>COD/investigacion/B2_contradicciones.md</code></td>
+                        <td>Contradicciones C1–C5, K1–K6, estructura del maestro, 397 marcas</td>
+                        <td>4.6, Ap. B</td>
+                      </tr>
+                      <tr>
+                        <td><code>COD/analisis_matematico_v4/informe.md</code></td>
+                        <td>85 enunciados; 9 cardinalidades; Oct-it sin operación; rotación 36°</td>
+                        <td>4.1, 4.6</td>
+                      </tr>
+                      <tr>
+                        <td><code>COD/investigacion/informe_nodo_bilineal.md</code></td>
+                        <td>Espectro del mezclador, r³, cascada, detector cuadrático</td>
+                        <td>4.4</td>
+                      </tr>
+                      <tr>
+                        <td><code>COD/investigacion/informe_pruebas_hijk.md</code></td>
+                        <td>Pruebas H, I, J, K: fotografía, línea base, reconstrucción, no degeneración</td>
+                        <td>4.4</td>
+                      </tr>
+                      <tr>
+                        <td><code>COD/investigacion/informe_em_3d_y_wilkinson.md</code></td>
+                        <td>Guía 68,33 vs 40,79 mm; PCB en guía; Wilkinson; 9,82 m</td>
+                        <td>4.3</td>
+                      </tr>
+                      <tr>
+                        <td><code>COD/investigacion/informe_openems_v14.md</code></td>
+                        <td>Placa 01 válida; 02–04 inválidas; gap de 0,650 mm sin confirmar</td>
+                        <td>4.3</td>
+                      </tr>
+                      <tr>
+                        <td><code>COD-V2/04_DESCARTES.md</code></td>
+                        <td>D-1 a D-10 con magnitud y reapertura</td>
+                        <td>4.1–4.3</td>
+                      </tr>
+                      <tr>
+                        <td><code>COD-V2/00_LINEA_DE_LARGADA.md</code></td>
+                        <td>Cuatro hechos, operación objetivo, techo, criterios de parada</td>
+                        <td>3, 5</td>
+                      </tr>
+                      <tr>
+                        <td><code>COD-V2/04_EVIDENCIA/T0*</code>, <code>T1*</code>, <code>T5*</code></td>
+                        <td>Mecanismo, fanout, WDM, Fano, homodino, banda, EO, separación, techo, presupuesto, go/no-go</td>
+                        <td>4.4–4.5</td>
+                      </tr>
+                      <tr>
+                        <td><code>COD-V2/00_INVENTARIO_CIERRE.md</code></td>
+                        <td>Qué se conserva, qué se descarta, veredicto de cierre</td>
+                        <td>5, 6</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p class="tabla-num">Tabla 1. Fuentes principales del caso (corpus congelado de 119 archivos).</p>
+
+                  <h3>2.3 Extracción y verificación</h3>
+                  <p>
+                    El ledger (<code>ledger_fallos.csv</code>) tiene 16 columnas:
+                    <code>id, bloque, afirmacion_cita, doc_fuente, seccion_fuente, tipo, veredicto, categoria_F,
+                    numero_clave, mecanismo, script, doc_evidencia, reabrible_si, seccion_paper,
+                    estado_verificacion, notas</code>. Se pobló con <code>build_ledger.py</code>, que genera el CSV
+                    (UTF-8 con BOM) y <code>LEDGER_RESUMEN.md</code>. Las 63 entradas se reparten en cinco bloques:
+                    V1-ALG (12), V1-FIS (17), V1-MET (9), V2-TEO (10) y V2-RFO (15). Cada fila tiene veredicto,
+                    mecanismo y reapertura; ninguna queda vacía.
+                  </p>
+                  <p>
+                    La verificación (F2) re-ejecutó <strong>19 scripts</strong>: los 11 de COD-V2 terminaron con
+                    código 0; de los 8 de v1, 6 terminaron con 0 y 2 fallaron por entorno, no por física
+                    (<code>test_params_ro4003c.py</code> por la DLL CSXCAD; <code>mapa_maestro.py</code> porque
+                    espera el dossier en el escritorio). Cada salida quedó archivada en <code>logs/</code>. El estado
+                    de las 63 entradas es: <strong>40 re-verificadas</strong> con log asociado, <strong>13 reportadas
+                    por la auditoría</strong> (<code>informe_auditoria_COD_v4.md</code>), <strong>4 reportadas por
+                    auditoría matemática</strong> (<code>analisis_matematico_v4</code>), <strong>3 reportadas sin
+                    script</strong> (V2-D08, V2-D09, V1-B12), <strong>1 reportada por T0d</strong> (V2-D06),
+                    <strong>1 decisión registrada</strong> (V2-D10) y <strong>1 pendiente</strong> (V2-R15, T4 no
+                    hecho). 40 + 13 + 4 + 3 + 1 + 1 + 1 = 63.
+                  </p>
+
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Bloque</th>
+                        <th>Entradas</th>
+                        <th>REFUTADA</th>
+                        <th>IMPOSIBLE</th>
+                        <th>INVIABLE</th>
+                        <th>NO MEDIDA</th>
+                        <th>SOBREVIVE</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>V1-ALG (v1, álgebra)</td><td>12</td><td>9</td><td>0</td><td>0</td><td>0</td><td>3</td></tr>
+                      <tr><td>V1-FIS (v1, física)</td><td>17</td><td>11</td><td>2</td><td>4</td><td>0</td><td>0</td></tr>
+                      <tr><td>V1-MET (v1, método)</td><td>9</td><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                      <tr><td>V2-TEO (v2, teoría)</td><td>10</td><td>4</td><td>0</td><td>1</td><td>0</td><td>5</td></tr>
+                      <tr><td>V2-RFO (v2, RF-óptica)</td><td>15</td><td>7</td><td>0</td><td>0</td><td>1</td><td>7</td></tr>
+                      <tr><td><strong>Total</strong></td><td><strong>63</strong></td><td><strong>40</strong></td><td><strong>2</strong></td><td><strong>5</strong></td><td><strong>1</strong></td><td><strong>15</strong></td></tr>
+                    </tbody>
+                  </table>
+                  <p class="tabla-num">Tabla 2. Cruce bloque × veredicto del ledger.</p>
+
+                  <h3>2.4 Reglas de evidencia</h3>
+                  <p>
+                    El artículo distingue cinco niveles de evidencia y no los mezcla: <em>demostración matemática</em>,
+                    <em>cálculo de papel</em>, <em>simulación</em>, <em>medición de laboratorio</em> y
+                    <em>reportado</em>. La mayor parte de las cifras de este caso son de papel o de simulación; no hay
+                    una sola medición de VNA. Los veredictos son cinco:
+                  </p>
+                  <ul>
+                    <li><strong>REFUTADA:</strong> contradicción demostrada por aritmética, teorema o contradicción interna.</li>
+                    <li><strong>IMPOSIBLE:</strong> contradice una ley o un teorema bajo las hipótesis declaradas.</li>
+                    <li><strong>INVIABLE:</strong> posible en principio, pero el presupuesto (potencia, ruido, escala, costo) no cierra.</li>
+                    <li><strong>NO MEDIDA:</strong> no hay dato; no se afirma ni se refuta.</li>
+                    <li><strong>SOBREVIVE:</strong> condición, umbral o herramienta reutilizable, con su condición de validez.</li>
+                  </ul>
+                  <p>
+                    Cada veredicto lleva su <em>qué lo reabriría</em>: la condición de falsación inversa sin la cual el
+                    veredicto sería dogmático. «No en los términos planteados» no es lo mismo que «nunca»: por ejemplo,
+                    la lectura cuántica no es imposible en general; es imposible a 300 K con estos números, y la
+                    versión honesta es una interfaz criogénica estándar con datos clásicos (V1-B02, V2-D08).
+                  </p>
+
+                  <h3>2.5 Autoestudio e incidentes del proceso</h3>
+                  <div class="nota">
+                    <p>
+                      <strong>Nota de autoestudio.</strong> El estudio lo realiza el propio programa sobre su corpus,
+                      después de decidir el cierre. Es un sesgo que se declara: el resultado y la decisión se
+                      separan. La auditoría externa de v1 se cita como fuente independiente. Los errores propios del
+                      proceso de auditoría se documentan, no se ocultan:
+                    </p>
+                    <ul>
+                      <li>
+                        <strong>Linter.</strong> Al re-ejecutar <code>linter_consistencia.py</code>, el script
+                        sobrescribió <code>COD/investigacion/informe_consistencia.md</code> (80.971 → 17.433 bytes). Se
+                        restauró desde una copia con SHA-256 idéntico al original
+                        (<code>41d4ccfc…668d5</code>); no se perdió información. El linter no se usa como evidencia.
+                        La re-ejecución actual ve 7 documentos, 2.125 párrafos, 96 hallazgos y 31 de severidad alta; el
+                        corpus se redujo después de B2, que reportó 29 documentos, 4.748 párrafos, 397 marcas y 169
+                        altas. No es contradicción: es cambio de corpus.
+                      </li>
+                      <li>
+                        <strong>Filtros de T0g.</strong> La versión inicial usaba 10·orden dB/década en vez de
+                        20·orden; se corrigió antes de cerrar. El log actual es consistente con 43,88 dBc, 52,5 dB y
+                        48,4 dB.
+                      </li>
+                      <li>
+                        <strong>Acumulación en T1.</strong> La versión inicial usaba ε√N; se corrigió a N·ε porque el
+                        desbalance es determinista.
+                      </li>
+                      <li>
+                        <strong>Tolerancia en T5.</strong> <code>TOL_DB = 0,01</code>: el caso 10 mW / 4 dB /
+                        +0,15 dBm da 37,88 dB y se clasifica GO en la frontera; sin la tolerancia, el redondeo lo
+                        dejaba en CONDICIONAL.
+                      </li>
+                    </ul>
+                  </div>
+
+                  <h2 id="s3">3. El piso teórico</h2>
+                  <p>
+                    Antes de catalogar fallos conviene fijar lo que cualquier propuesta de este tipo debe satisfacer.
+                    El piso no es una opinión del programa: son hechos matemáticos y físicos que COD-V2 aceptó como
+                    punto de partida (T0) y que la variante RF-óptica heredó.
+                  </p>
+
+                  <h3>3.1 Red pasiva lineal = operador lineal; composición asociativa</h3>
+                  <p>
+                    Una red electromagnética pasiva, lineal y de geometría fija (LTI) es un operador lineal. La
+                    composición de operadores lineales es asociativa:
+                    (L₃∘L₂)∘L₁ = L₃∘(L₂∘L₁). Lo comprobó <code>verificador_b1.py</code>: 0 de 500 matrices 8×8
+                    violan la asociatividad de la composición, y el residual de superposición es
+                    <strong>1,2×10⁻¹⁶</strong>, cero numérico en doble precisión. La asimetría geométrica cambia la
+                    matriz —da <em>no-conmutatividad</em>— pero no el álgebra. El propio dossier lo reconoce: «el
+                    núcleo, tal como está descrito, es un filtro». La no-asociatividad, si existe, tiene que venir de
+                    otro sitio.
+                  </p>
+
+                  <h3>3.2 La no-asociatividad exige bilinealidad y una tabla de estructura</h3>
+                  <p>
+                    La multiplicación ordinaria es asociativa; la composición de operadores también. Para obtener un
+                    asociador no nulo hace falta una operación bilineal con una tabla de estructura no asociativa,
+                    como los octoniones 𝕆. Y 𝕆 impone sus propias condiciones:
+                  </p>
+                  <ul>
+                    <li>
+                      <strong>𝕆 es alternativa:</strong> el asociador se anula si dos argumentos coinciden. La forma
+                      «(A·B)·C ≠ A·(B·C) para todo A,B,C» es falsa: 0/3000 violaciones de alternatividad; la forma
+                      correcta es existencial (∃A,B,C), con 3000/3000 casos. Es un error de cuantificador.
+                    </li>
+                    <li>
+                      <strong>Artin:</strong> la subálgebra generada por dos elementos de un álgebra alternativa es
+                      asociativa. Con dos generadores, dim⟨a,b⟩ = 4 y el asociador vale 0/1000; con tres,
+                      dim⟨a,b,c⟩ = 8 y el asociador vale 1000/1000. Mínimo tres portadoras.
+                    </li>
+                    <li>
+                      <strong>Cayley–Dickson:</strong> solo las dimensiones k ∈ {1, 2, 4, 8} cierran; truncar una
+                      cavidad a 3, 5, 6 o 7 modos pierde alternatividad y norma multiplicativa y puede dar divisores
+                      de cero.
+                    </li>
+                    <li>
+                      <strong>El puente no existe:</strong> la aplicación x ↦ L_x no es homomorfismo:
+                      L_(x·y) ≠ L_x·L_y (rango 8, inyectiva; |L_(x·y) − L_x·L_y| nulo en 0/200 casos). El lado de
+                      operadores es asociativo; el de vectores no; la no-asociatividad es la distancia. Recuperarla
+                      exige un retorno no lineal, es decir, un nodo bilineal. Eso es lo que demuestra que el capítulo 1
+                      del dossier no podía funcionar con una red pasiva.
+                    </li>
+                    <li>
+                      <strong>Moufang, Bol y Jordan:</strong> 𝕆 los satisface (0/2000 fallos). Moufang es un test de
+                      aceptación más frágil que el asociador; la intuición se equivocó y el verificador no.
+                    </li>
+                  </ul>
+
+                  <h3>3.3 Información: el techo de Shannon y el ENOB</h3>
+                  <p>
+                    Contar estados no es contar información recuperable. Con 40 dB de SNR, el techo de Shannon–Hartley
+                    es de <strong>13,29 bits/símbolo</strong>; las cifras de 86,8 y 203 bits del dossier sobrestiman
+                    la densidad entre 6 y 15 veces, y las 90 posiciones × 9,5 bits = 855 bits son otra magnitud
+                    distinta. El presupuesto de precisión de V2 usa el techo de papel:
+                  </p>
+                  <ul>
+                    <li><code>ENOB = (SNDR − 1,76) / 6,02</code>.</li>
+                    <li>Para 4 bits en profundidad d = 2: <strong>ε ≤ 2,55 %</strong>; 5 bits: ε ≤ 1,28 %; 6 bits: ε ≤ 0,64 %.</li>
+                    <li>Aislamiento ≥ <strong>25,84 dBc</strong> (31,8 dBc con 6 dB de margen); piso de 8,3–9,4 bits a d = 2.</li>
+                    <li>La acumulación del desbalance es lineal: <strong>N·ε</strong> (corregida de ε√N).</li>
+                  </ul>
+
+                  <h3>3.4 Tiempo: tránsito de onda frente a actuación mecánica</h3>
+                  <p>
+                    Una onda tarda 0,61–6,1 ns en recorrer 10 cm–1 m (v ≈ 1,63×10⁸ m/s). Un RF-MEMS conmuta en
+                    1–50 µs. La brecha es de <strong>3–5 órdenes de magnitud</strong>; para que la conmutación ocurra
+                    «mientras la onda está dentro» haría falta un kilómetro de estructura o un Q &gt; 10⁵. Si el
+                    dispositivo conmuta entre ráfagas, es LTI durante cada evento y vuelve a ser un filtro lineal. Es
+                    la razón por la que un sistema analógico no puede iterar.
+                  </p>
+
+                  <h3>3.5 Ruido, potencia y termodinámica</h3>
+                  <p>
+                    A 2,4 GHz y 300 K hay unos <strong>2.600 fotones térmicos por modo</strong> (n<sub>th</sub>); la
+                    decoherencia escala con χ²·n<sub>th</sub> y toda medición añade retroacción. El piso de ruido
+                    k<sub>B</sub>TB es ≈ −94,8 dBm a 80 MHz. En la variante óptica domina el ruido de disparo
+                    (159 nA frente a 32 nA a 10 mW), la potencia recibida escala con P<sub>RF</sub> (20 dB por década)
+                    y la no linealidad del modulador impone un límite de excursión: con V<sub>π</sub> = 4 V,
+                    HD3 ≈ x²/6 fija V<sub>pp</sub> ≤ 1,409 V (4 bits), 0,705 V (6 bits) y 0,504 V (6,97 bits). La fase
+                    electro-óptica de 232.258°/mm a 1550 nm permite 90° en 0,388 µm de electrodo, pero también hace
+                    que la fase sea ~80.000 veces más sensible que la amplitud.
+                  </p>
+
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Hecho del piso</th>
+                        <th>Número</th>
+                        <th>Fuente</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Composición de operadores lineales asociativa</td><td>0/500 matrices; residual 1,2×10⁻¹⁶</td><td>V1-A03, V1-A12</td></tr>
+                      <tr><td>𝕆 alternativa; asociador nulo con 2 generadores</td><td>0/3000; 0/1000 (2 gen.), 1000/1000 (3 gen.)</td><td>V1-A01, V1-A02</td></tr>
+                      <tr><td>Dimensiones que cierran</td><td>k ∈ {1, 2, 4, 8}</td><td>V1-A05</td></tr>
+                      <tr><td>Techo de Shannon a 40 dB</td><td>13,29 bits/símbolo</td><td>V1-A06</td></tr>
+                      <tr><td>Techo de precisión (ENOB)</td><td>ε ≤ 2,55 % (4 b, d=2); aislamiento ≥ 25,84 dBc</td><td>V2-D07</td></tr>
+                      <tr><td>Escala temporal</td><td>tránsito 0,61–6,1 ns vs MEMS 1–50 µs (3–5 órdenes)</td><td>V1-B01</td></tr>
+                      <tr><td>Ruido térmico a 300 K, 2,4 GHz</td><td>n<sub>th</sub> ≈ 2.600 fotones/modo</td><td>V1-B02</td></tr>
+                      <tr><td>Ruido de disparo a 10 mW</td><td>159 nA vs 32 nA; 20 dB por década de P<sub>RF</sub></td><td>V2-R08</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="tabla-num">Tabla 3. Hechos del piso teórico que COD-V2 aceptó como punto de partida.</p>
+
+                  <h2 id="s4">4. Catálogo de fallos</h2>
+                  <p>
+                    Las 63 entradas del ledger se clasifican en seis categorías. La tabla 4 resume el reparto y la
+                    figura 1 lo muestra en barras. La lectura inmediata: la mayor parte (25/63, 40 %) son límites de
+                    ingeniería o presupuesto (F5), no imposibilidades físicas; pero la tesis original muere antes, en
+                    F2 (linealidad/asociatividad). Las categorías duras (F2, F3, F4) suman 20/63 (32 %); las de método
+                    (F1 + F6) 18/63 (29 %). El patrón es el de un programa que sobrevivió mucho tiempo porque cada
+                    fallo de presupuesto se intentó resolver con una nueva capa conceptual (F6) en vez de aceptar el
+                    límite.
+                  </p>
+
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Código</th>
+                        <th>Categoría</th>
+                        <th>Entradas</th>
+                        <th>%</th>
+                        <th>Veredicto dominante</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><strong>F1</strong></td><td>Error de categoría</td><td>12</td><td>19 %</td><td>REFUTADA (11)</td></tr>
+                      <tr><td><strong>F2</strong></td><td>Límite algebraico / matemático</td><td>16</td><td>25 %</td><td>SOBREVIVE (8) / REFUTADA (7)</td></tr>
+                      <tr><td><strong>F3</strong></td><td>Límite de escala temporal</td><td>2</td><td>3 %</td><td>REFUTADA (1) / INVIABLE (1)</td></tr>
+                      <tr><td><strong>F4</strong></td><td>Límite físico / termodinámico</td><td>2</td><td>3 %</td><td>REFUTADA (1) / IMPOSIBLE (1)</td></tr>
+                      <tr><td><strong>F5</strong></td><td>Límite de ingeniería / presupuesto</td><td>25</td><td>40 %</td><td>REFUTADA (15)</td></tr>
+                      <tr><td><strong>F6</strong></td><td>Fallo de método</td><td>6</td><td>10 %</td><td>REFUTADA (5) / NO MEDIDA (1)</td></tr>
+                      <tr><td></td><td><strong>Total</strong></td><td><strong>63</strong></td><td><strong>100 %</strong></td><td>REFUTADA (40)</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="tabla-num">Tabla 4. Taxonomía F1–F6 y conteo de entradas.</p>
+
+                  <figure class="figura">
+                    <img
+                      src="/img/tecnica/cod-fig-veredictos.svg"
+                      alt="Gráfico de barras con el veredicto de las 63 entradas del ledger: 40 refutadas, 15 sobreviven, 5 inviables, 2 imposibles y 1 no medida"
+                      style="width: 100%; height: auto" />
+                    <figcaption>
+                      Figura 1. Veredicto de las 63 entradas del ledger. Fuente: <code>ledger_fallos.csv</code>,
+                      generada por <code>figuras_paper.py</code>.
+                    </figcaption>
+                  </figure>
+
+                  <h3>4.1 Álgebra y geometría</h3>
+                  <p>
+                    El bloque más costoso en credibilidad. Tres errores encadenados: un error de cuantificador en la
+                    definición de la no-asociatividad, el teorema de Artin (hacen falta tres generadores) y, sobre
+                    todo, la linealidad de Maxwell: la asimetría topológica produce no-conmutatividad, no
+                    no-asociatividad. A eso se añaden la inflación de bits (Catalan frente a n!), la truncación modal
+                    imposible y nueve cardinalidades incompatibles para el mismo objeto. El «Oct-it», que da nombre al
+                    sistema, no tiene operación definida; y la rotación de 36° del sandbox de 10 canales no cierra
+                    sobre el conjunto de 8 fases de 45° (45° + 36° = 81°, que no es múltiplo de 45°).
+                  </p>
+
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Lo que se afirmaba</th>
+                        <th>Número / veredicto</th>
+                        <th>Mecanismo y reapertura</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>V1-A01</code></td>
+                        <td>(A·B)·C ≠ A·(B·C) para todo A,B,C</td>
+                        <td>0/3000 violaciones de alternatividad; ∃ 3000/3000 · <span class="verdict">REFUTADA F2</span></td>
+                        <td>𝕆 es alternativa: el asociador se anula si dos argumentos coinciden. Error de cuantificador. No se reabre salvo cambiando de álgebra.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-A02</code></td>
+                        <td>Dos portadoras bastan para ver no-asociatividad</td>
+                        <td>dim⟨a,b⟩=4, 0/1000; dim⟨a,b,c⟩=8, 1000/1000 · <span class="verdict">REFUTADA F2</span></td>
+                        <td>Teorema de Artin. Mínimo tres generadores. No se reabre: es teorema.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-A03</code></td>
+                        <td>Maxwell es lineal y la asimetría topológica materializa la no-asociatividad</td>
+                        <td>0/500 matrices; residual 1,2×10⁻¹⁶ · <span class="verdict">REFUTADA F2</span></td>
+                        <td>La composición de lineales es asociativa; la asimetría da no-conmutatividad. Reabrir: demostrar un nodo no lineal en el camino.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-A04</code></td>
+                        <td>C(n−1) y n! son intercambiables</td>
+                        <td>n=48: 84,81 vs 202,95 bits; +118,14 bits · <span class="verdict">REFUTADA F2</span></td>
+                        <td>Catalan cuenta agrupamientos; n! ordenamientos. Objetos distintos. No se reabre: aritmética.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-A05</code></td>
+                        <td>Cavidad truncada a k&lt;8 conserva el álgebra octoniónica</td>
+                        <td>Solo k=1,2,4,8; k=3,5,6,7 fallan · <span class="verdict">REFUTADA F2</span></td>
+                        <td>Cayley–Dickson: truncar puede dar divisores de cero y pierde norma multiplicativa.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-A06</code></td>
+                        <td>Densidad informativa de 86,8 / 203 bits</td>
+                        <td>Techo Shannon 13,29 bits/símbolo a 40 dB; sobrestimación 6–15× · <span class="verdict">REFUTADA F2</span></td>
+                        <td>Se cuentan estados inobservables. Reabrir: otro canal/SNR, no otro conteo.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-A07</code></td>
+                        <td>Base ternaria (0,1,D) y fórmula 3+log₂N</td>
+                        <td>log₂3 ≈ 1,58 bits; 3+log₂N corresponde a 8N símbolos · <span class="verdict">REFUTADA F1</span></td>
+                        <td>Un alfabeto ternario no rinde 4 bits. Reabrir: declarar convención y mapa entre ambos.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-A08</code></td>
+                        <td>El estado tiene 3, 8, 8N, 16, 9, 10, C(48) o 48! valores según el lugar</td>
+                        <td>9 cardinalidades incompatibles; Oct-it sin operación · <span class="verdict">REFUTADA F1</span></td>
+                        <td>Se confunde un conjunto con su imagen; no hay dominio/codominio. Reabrir: definir el cociente y la operación.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-A09</code></td>
+                        <td>Rotación de 36° (10 canales) y de 45° (8 vértices) sobre el mismo conjunto</td>
+                        <td>45°+36°=81°, no múltiplo de 45°; incompatibles · <span class="verdict">REFUTADA F2</span></td>
+                        <td>El conjunto de 8 fases no es cerrado bajo 36°; genera un grupo de orden 10 sobre otro conjunto. Reabrir: sandbox de 8 pasos o álgebra de 10 estados.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-A10</code></td>
+                        <td>L_(x·y) ≠ L_x·L_y</td>
+                        <td>rango 8 (inyectiva); |L_(x·y)−L_xL_y| nulo 0/200 · <span class="verdict">SOBREVIVE</span></td>
+                        <td>El lado de operadores es asociativo; el de vectores no; la no-asociatividad es la distancia. Demuestra que hace falta un retorno no lineal (nodo bilineal).</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-A11</code></td>
+                        <td>𝕆 satisface Moufang, Bol y Jordan</td>
+                        <td>0/2000 fallos · <span class="verdict">SOBREVIVE</span></td>
+                        <td>El loop multiplicativo es de Moufang; test de aceptación más frágil que el asociador.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-A12</code></td>
+                        <td>«El núcleo, tal como está descrito, es un filtro»</td>
+                        <td>residual 1,2×10⁻¹⁶ · <span class="verdict">SOBREVIVE</span></td>
+                        <td>Hecho que cierra la línea pasiva: el dispositivo es una funcional lineal fija; la secuencia queda en la respuesta al impulso.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-C09</code></td>
+                        <td>−30, −35 y −40 dBc son tres estimaciones independientes de no linealidad</td>
+                        <td>−35,23 dBc; 0,198 vs 0,010 = 19,8× (25,9 dB); 1/√3 no derivado · <span class="verdict">REFUTADA F1</span></td>
+                        <td>Derivan de una sola relación residual = ε/√3. Reabrir: derivar el factor y declarar que es una sola relación.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p class="tabla-num">Tabla 5. Bloque 4.1 — álgebra, geometría y consistencia aritmética.</p>
+
+                  <h3>4.2 Tiempo y conmutación</h3>
+                  <p>
+                    Tres rescates y un reencuadre. El RF-MEMS no llega: la onda sale de la estructura antes de que el
+                    actuador empiece a moverse. La lectura cuántica QND a 300 K es imposible por tres razones
+                    independientes: ruido térmico (≈ 2.600 fotones por modo), retroacción de la medición y
+                    no-clonación. Lorenz no es un problema de precisión: una red LTI no tiene término cuadrático, así
+                    que no puede emular una EDO no lineal. La versión honesta de la lectura cuántica (V2-D08) es
+                    H-B aplicada a datos clásicos con interfaz criogénica estándar: no es cuántica, compite contra
+                    digital y su cuello de botella es la latencia de lectura (cientos de ns a µs).
+                  </p>
+
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Lo que se afirmaba</th>
+                        <th>Número / veredicto</th>
+                        <th>Mecanismo y reapertura</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>V1-B01</code></td>
+                        <td>Conmutar canales mientras la onda está dentro de la estructura</td>
+                        <td>tránsito 0,61–6,1 ns vs MEMS 1–50 µs; 3–5 órdenes · <span class="verdict">INVIABLE F3</span></td>
+                        <td>Escalas incompatibles; km o Q&gt;10⁵. Si conmuta entre ráfagas, es LTI en cada evento. Reabrir: simulación transitoria con conmutación dentro de la ventana de propagación.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-B02</code></td>
+                        <td>Lectura QND de un qubit a 2,4 GHz y 300 K</td>
+                        <td>n<sub>th</sub> ≈ 2.600 fotones/modo; Γφ ∝ χ²n<sub>th</sub> · <span class="verdict">IMPOSIBLE F4</span></td>
+                        <td>Ruido térmico + retroacción + no-clonación. Reabrir: no a 300 K; la versión válida es interfaz criogénica estándar con datos clásicos (H-C).</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-B03</code></td>
+                        <td>La red COD emula el atractor de Lorenz y predice el clima</td>
+                        <td>EDO no lineal vs red LTI; sin término cuadrático · <span class="verdict">IMPOSIBLE F2</span></td>
+                        <td>No hay correspondencia matemática; no es limitación de precisión. Reabrir: solo con nodos bilineales (otra hipótesis, H-B).</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-D08</code></td>
+                        <td>Procesador geométrico RF como coprocesador cuántico</td>
+                        <td>Interfaz criogénica estándar; datos clásicos; lectura 100 s de ns–µs · <span class="verdict">SOBREVIVE F1</span></td>
+                        <td>La versión honesta no es cuántica: es H-B con datos clásicos. Reabrir: solo si H-B pasa y la latencia del procesador importa frente a la lectura.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p class="tabla-num">Tabla 6. Bloque 4.2 — tiempo, conmutación y lectura cuántica.</p>
+
+                  <h3>4.3 Electromagnetismo y potencia</h3>
+                  <p>
+                    Aquí los errores son de diseño y de presupuesto, no de física fundamental. La guía de 68,33 mm
+                    rellena con Rogers (ε<sub>r</sub> = 3,38) baja la frecuencia de corte por √ε<sub>r</sub> ≈ 1,838:
+                    f<sub>c</sub>(TE10) = 1,1932 GHz y f<sub>c</sub>(TE11) = 1,6875 GHz, con 6 modos; la medida correcta
+                    para operar en monomodo es 40,79 mm (error de 27 mm). La guía de 75×75 mm con una PCB microstrip de
+                    RO4003C en su interior mezcla tres longitudes de onda de guía incompatibles (67,98 / 78,30 /
+                    225,6 mm), excita modos híbridos LSE/LSM y necesita más de 75 cm por etapa para 10 canales. La
+                    caída Beer-Lambert de 20 dB exige 9,82 m de línea (0,0204 dB/cm), y atenuar disipa el 99 % de la
+                    señal: el acoplador de −20 dB deja la lectura en −40 dB, cerca del piso de −94,8 dBm a 80 MHz. El
+                    divisor Wilkinson del prototipo no funcionaba: S11 = −1,19 dB y un puente SMD de 24 mm que aporta
+                    ≈ 18 nH; el rediseño converge (S11 −69,25 dB, S23 −48,24 dB a 2,4 GHz) pero no se midió. Y las
+                    placas 02–04 simuladas en openEMS convergen, sí, pero a S-parámetros de +30 a +45 dB: el puerto
+                    MSLPort corrompe la medida; la placa 01 sí es válida (S11 −45,23 dB, S21 −0,11 dB). Las figuras del
+                    dossier v1, por último, eran generadas por IA: no hay una sola curva S medida.
+                  </p>
+
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Lo que se afirmaba</th>
+                        <th>Número / veredicto</th>
+                        <th>Mecanismo y reapertura</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>V1-B04</code></td>
+                        <td>Guía de 68,33 mm rellena con Rogers (o 75×75 mm en aire)</td>
+                        <td>f<sub>c</sub>(TE10)=1,1932 GHz; TE11=1,6875 GHz; 6 modos; correcta 40,79 mm · <span class="verdict">REFUTADA F5</span></td>
+                        <td>ε<sub>r</sub>=3,38 baja f<sub>c</sub> por √ε<sub>r</sub>; a 68,33 mm es multimodo y desaparece la supresión de TE11. Reabrir: corregir a 40,79 mm y simular 3D el conjunto.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-B05</code></td>
+                        <td>Guía 75×75 mm con PCB microstrip RO4003C dentro</td>
+                        <td>λg 67,98 / 78,30 / 225,6 mm; asimetría 9,77 mm; 10 canales &gt;75 cm · <span class="verdict">REFUTADA F5</span></td>
+                        <td>Guía cargada parcialmente con dieléctrico y cobre: modos híbridos; las reglas de meandro 2D no valen. Reabrir: simulación 3D completa y aceptar el volumen.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-B06</code></td>
+                        <td>90 niveles a 40 dB mediante caída de 20 dB a lo largo de la línea</td>
+                        <td>0,0204 dB/cm → 9,82 m; atenuadores disipan 99 %; piso −94,8 dBm · <span class="verdict">INVIABLE F5</span></td>
+                        <td>RO4003C tiene pérdidas ultrabajas; atenuar cuesta potencia. Reabrir: no en estos términos; con amplificación es un transceptor RF convencional.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-B11</code></td>
+                        <td>El divisor Wilkinson del prototipo funciona</td>
+                        <td>S11=−1,19 dB; S22 −7,99; S23 −8,00; S21/S31 −88 dB; puente 24 mm ≈18 nH · <span class="verdict">REFUTADA F5</span></td>
+                        <td>El puente SMD neutraliza el modo impar; hay discontinuidad en la placa. Rediseño ya calculado. Reabrir: verificar en VNA.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-B12</code></td>
+                        <td>Placas 02/03/04 simuladas con S-parámetros válidos</td>
+                        <td>convergen a −60 dB pero S11/S21 +30..+45 dB; placa 01 S11 −45,23 dB · <span class="verdict">REFUTADA F5</span></td>
+                        <td>MSLPort con DUT entre puertos: el cobre del DUT interfiere con el del puerto; los meandros irradian. Reabrir: puertos lumped calibrados o kicad2openems.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-C07</code></td>
+                        <td>El dossier contiene figuras técnicas y mediciones de laboratorio</td>
+                        <td>0 curvas S medidas; sin VNA; prototipo CNC no fabricado · <span class="verdict">REFUTADA F6</span></td>
+                        <td>Ilustraciones infográficas presentadas como figuras. Reabrir: publicar S11/S21 reales, archivos Touchstone y esquemáticos.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p class="tabla-num">Tabla 7. Bloque 4.3 — guía, PCB, potencia, Wilkinson y evidencia.</p>
+
+                  <h3>4.4 Nodo bilineal y cascada</h3>
+                  <p>
+                    Es donde el programa puso su última esperanza teórica y donde el presupuesto se volvió más claro.
+                    Un mezclador puro no deja energía en la portadora: 59,25 % cae en baseband, 0,0000 % en la guía y
+                    40,75 % en la segunda armónica; un diodo o varactor deja 90,68 % en la banda ISM, pero mezclado
+                    con la respuesta lineal. El producto de tres operandos escala r³: con r = 0,10 da 0,00147, que
+                    queda 16,7 dB por debajo del piso de 40 dB. La no-asociatividad de un combinador con no linealidad
+                    débil escala O(ε²): −30 dBc da 1,47×10⁻³ y −35 dBc da 4,64×10⁻⁴; haría falta ≥ −12 dBc. Una cascada
+                    pasiva pierde 8,5 dB por nodo y colapsa en L = 5 (L = 8 → −28 dB; L = 12 → −62 dB); la activa a
+                    L = 12 exige 768 mezcladores (3.072 a 48 nodos, 64 por nodo). El detector de ley cuadrática es
+                    conmutativo y pierde la fase. Las pruebas H, I, J y K cierran el diagnóstico: la fotografía
+                    contextual solo ahorra con deriva lenta (δC ≤ 0,05); en estacionario la línea base LTI iguala a COD
+                    (2,87 % vs 2,85 %); la reconstrucción de contexto cae de R² = 0,9736 (dim 3) a 0,5905 (dim 10) y
+                    0,4240 (r = 0,10); la identidad angular exige −30 a −40 dB por etapa para sostener 48 nodos.
+                  </p>
+
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Lo que se afirmaba</th>
+                        <th>Número / veredicto</th>
+                        <th>Mecanismo y reapertura</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>V1-B07</code></td>
+                        <td>Mezclador bilineal a 2,4 GHz encadena productos en la misma portadora</td>
+                        <td>59,25 % baseband; 0,0000 % guía; 40,75 % 2.ª armónica; diodo 90,68 % ISM mezclado · <span class="verdict">REFUTADA F5</span></td>
+                        <td>El producto de dos tonos a f₀ cae en DC y 2f₀; no queda energía en f₀. Reabrir: baseband + remodulación activa, o heterodino multifrecuencia (rompe homogeneidad).</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-B08</code></td>
+                        <td>Cascada profunda de nodos pasivos (48 nodos)</td>
+                        <td>−8,5 dB/nodo; L=5 → −2,5 dB; L=8 → −28 dB; L=12 → −62 dB; activo L=12: 768 mezcladores; 48: 3.072 · <span class="verdict">INVIABLE F5</span></td>
+                        <td>Pérdida de conversión + divisor/línea acumulan; el modo activo exige 64 mezcladores/nodo y consumo DC. Reabrir: envolvente L≤4–8 con amplitud estabilizada o topología dispersa.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-B09</code></td>
+                        <td>Caída Beer-Lambert de 20 dB compatible con productos en cascada; ε débil basta</td>
+                        <td>r=0,10 → 0,00147 (−16,7 dB bajo piso); O(ε²): −30 dBc → 1,47×10⁻³; −35 dBc → 4,64×10⁻⁴ · <span class="verdict">INVIABLE F5</span></td>
+                        <td>r³ y O(ε²); los términos lineales y O(ε) se cancelan. Reabrir: r≈1 o amplificación intermedia; acoplamiento no lineal fuerte (≥−12 dBc).</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-B10</code></td>
+                        <td>Detector de ley cuadrática intermedio como nodo</td>
+                        <td>|A+B|²=|B+A|²=0,789516; diferencia 0,0; conmutativo; pierde fase · <span class="verdict">REFUTADA F5</span></td>
+                        <td>Entrega un escalar real positivo en baseband; no alimenta otra etapa RF sin remodulación activa. Reabrir: remodulación activa (deja de ser pasivo).</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-B13H</code></td>
+                        <td>La fotografía contextual congelada ahorra recálculo</td>
+                        <td>δC=0,005: 4,62 %; δC=0,05: 4,24 %; δC≥0,12: recalcula casi todo; sin invalidación 49,67–159,73 % error · <span class="verdict">REFUTADA F5</span></td>
+                        <td>Sin invalidación la foto diverge; con regla estricta solo ahorra en deriva lenta. Reabrir: nuevo esquema de invalidación o contexto más lento.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-B13I</code></td>
+                        <td>El modelo COD (κ·Â) supera a un filtro lineal fijo ajustado</td>
+                        <td>Estacionario: LTI 2,87 % vs COD 2,85 %; Task B κ≥0: 97,72–103,89 % · <span class="verdict">REFUTADA F1</span></td>
+                        <td>Con contexto fijo la foto es un filtro LTI; cuando C varía, COD gana por reconfigurar ganancias, no por geometría. Reabrir: operación con signo/fase y línea base digital (T4).</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-B13J</code></td>
+                        <td>El decodificador reconstruye el contexto C desde los pesos medidos</td>
+                        <td>dim 3: 16,24 % (R² 0,9736) → dim 10: 64,00 % (0,5905); r=0,10: 75,89 % (0,4240) · <span class="verdict">REFUTADA F5</span></td>
+                        <td>Compresión no lineal del símplex frente al ruido; la caída de 20 dB destruye la recuperabilidad. Reabrir: más SNR o dimensión menor.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-B13K</code></td>
+                        <td>La identidad angular no degenera con la profundidad (48 nodos)</td>
+                        <td>−20 dB/etapa: H/Hmax 0,9994 a L=48; colapso L=32 (−15 dB) y L=17 (−10 dB) · <span class="verdict">REFUTADA F5</span></td>
+                        <td>Crosstalk inter-canal satura la entropía. Reabrir: aislamiento ≤−30 a −40 dB/etapa.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-D01</code></td>
+                        <td>Red LTI pasiva = operador lineal; la no-asociatividad exige bilinealidad; un analógico no itera</td>
+                        <td>4 hechos; asociador nulo en LTI; árboles binarios; 8 canales lógicos · <span class="verdict">SOBREVIVE F2</span></td>
+                        <td>Piso firme de V2: la no-asociatividad sale de una tabla de estructura, no de la geometría.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-D02</code></td>
+                        <td>Fanout de 64 caminos a λg/8 viable a 2,4 GHz</td>
+                        <td>684 mm @2,4 GHz; 218 mm @10 GHz; 144 mm @20 GHz; overhead 1,10 dB; Q≤754 / 3142 · <span class="verdict">INVIABLE F5</span></td>
+                        <td>Longitud física y Q para 50 ns. Reabrir: banda más alta o menos caminos.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-D04</code></td>
+                        <td>Tabla de 512 entradas; la detección en potencia basta</td>
+                        <td>64 coeficientes (no 512); escala MIMO 8×8; |+e|²=|−e|² · <span class="verdict">REFUTADA F1</span></td>
+                        <td>Un destino por producto; la lectura coherente es obligatoria para el signo. Reabrir: tabla de 64 y lectura coherente (T0d).</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-D05</code></td>
+                        <td>El umbral de −35 dBc sobre el asociador discrimina</td>
+                        <td>Asociador ~0 dBc: 𝕆 +0,86 dBc; tablas aleatorias +2,2–2,4 dBc · <span class="verdict">REFUTADA F1</span></td>
+                        <td>El asociador es de orden 0 dBc para cualquier álgebra no asociativa. Reabrir: reemplazar por aislamiento ≥25,84 dBc y ε≤2,55 %.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-D03</code></td>
+                        <td>2,4 GHz es una banda adecuada para el IFM de 8 canales</td>
+                        <td>B<sub>ch</sub> Golomb orden 8: 4,9 / 24,7 / 50 MHz; filtro 8,3 vs 1,2; margen ε 7,3× → 1,6× · <span class="verdict">REFUTADA F5</span></td>
+                        <td>2,4 GHz es resto de la guía de v1 (fc 1,9986 GHz), no una elección del problema. Reabrir: aceptar placa de 68 cm y filtro orden 8, o subir de banda (se eligió A: 10 GHz WR-90).</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p class="tabla-num">Tabla 8. Bloque 4.4 — nodo bilineal, cascada y pruebas H/I/J/K.</p>
+
+                  <h3>4.5 La variante RF-óptica</h3>
+                  <p>
+                    La variante RF-óptica fue el intento más serio de salvar la bilinealidad: el fotodiodo es
+                    cuadrático (I = |E₁ + E₂|², con término 2|E₁||E₂|cos Δφ) y la parte óptica pasiva solo suma y
+                    desfasa. El mecanismo electro-óptico elegido, un MZM de LiNbO₃ por efecto Pockels, cubre la banda
+                    WR-90 (12,4 GHz ≤ 40 GHz, margen 3,23×; τ<sub>r</sub> = 28,2 ps a 12,4 GHz) y la fase de 90° cabe en
+                    0,388 µm de electrodo. Pero el presupuesto no cierra sin pagar tres precios: WDM no elimina las
+                    colisiones (28 batidos → 406 pares → 175 sumas → <strong>231 colisiones</strong> en el nodo 2, y
+                    cada tono de control añade 8 batidos); la fase es ~80.583× más sensible que la amplitud; y con
+                    10 mW de láser el ruido de disparo solo permite 4 bits a −5,88 dBm y 6 bits a +0,15 dBm, mientras
+                    que 6,97 bits fallan el límite de linealidad del MZM (V<sub>pp</sub> = 0,902 V frente a 0,504 V).
+                    Con 100 mW, 6,97 bits quedan justo en el borde (0,502 V vs 0,504 V) con I<sub>DC</sub> ≈ 32 mA. El
+                    control y los datos se separan por frecuencia y canal (DC–656 MHz, 43,88 dBc, 0,204 V pico), y TDM y
+                    polarización se rechazan. La tabla go/no-go de T5 convierte todo esto en puertas G0–G7 con umbrales
+                    X e Y; el punto base de T1-b queda 0,28 dB por debajo de X<sub>go</sub> (37,58 dB: CONDICIONAL).
+                    Y la línea base digital (T4) nunca se ejecutó.
+                  </p>
+
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Lo que se afirmaba</th>
+                        <th>Número / veredicto</th>
+                        <th>Mecanismo y reapertura</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>V2-R01</code></td>
+                        <td>El fotodiodo da la bilinealidad; la geometría óptica pasiva no puede</td>
+                        <td>término 2|E₁||E₂|cos Δφ; ley cuadrática; óptica LTI · <span class="verdict">SOBREVIVE F2</span></td>
+                        <td>El producto ocurre en el fotodiodo; la parte óptica pasiva solo suma/desfasa.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-R02</code></td>
+                        <td>WDM elimina las colisiones entre canales</td>
+                        <td>28 beats → 406 pares → 175 sumas → 231 colisiones en nodo 2; +8 beats por control · <span class="verdict">REFUTADA F5</span></td>
+                        <td>WDM separa portadoras, no productos de mezcla. Reabrir: plan de frecuencias y aislamiento; no con WDM simple.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-R03</code></td>
+                        <td>La fase óptica es tan robusta como la amplitud</td>
+                        <td>~80.583× más sensible · <span class="verdict">REFUTADA F4</span></td>
+                        <td>Deriva de camino y láser; el homodino con LO compartido cancela la absoluta, no la diferencial. Reabrir: camino común y control de fase (T0d).</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-R04</code></td>
+                        <td>El MZM de LiNbO₃ cubre WR-90 (8,2–12,4 GHz)</td>
+                        <td>12,4 ≤ 40 GHz (3,23×); τ<sub>r</sub> 28,2 ps @12,4 GHz; 8,7 ps @40 GHz · <span class="verdict">SOBREVIVE F2</span></td>
+                        <td>Pockels/MZM 10–40 GHz; TFLN 40–100 GHz; τ<sub>r</sub> = 0,35/f<sub>3dB</sub>. Reabrir: TFLN si la banda sube de 40 GHz.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-R05</code></td>
+                        <td>El MZM en cuadratura sostiene 6 y 6,97 bits con V<sub>pp</sub> moderado</td>
+                        <td>HD3≈x²/6; V<sub>pp</sub> ≤ 0,176 V<sub>π</sub>: 1,409 / 0,705 / 0,504 V (4 / 6 / 6,97 b; V<sub>π</sub>=4 V) · <span class="verdict">SOBREVIVE F5</span></td>
+                        <td>La no linealidad de la sinusoide impone el límite. Reabrir: predistorsión o V<sub>π</sub> mayor.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-R06</code></td>
+                        <td>La fase requerida (90°/50°) es alcanzable en LiNbO₃</td>
+                        <td>232.258°/mm a 1550 nm; 90°=0,388 µm; 50°=0,215 µm · <span class="verdict">SOBREVIVE F5</span></td>
+                        <td>Índice electro-óptico alto permite submicrómetro de electrodo.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-R07</code></td>
+                        <td>Termo-óptico, índice genérico o resonadores como mecanismo primario</td>
+                        <td>termo-óptico ~159 kHz; Q≤3142/405/2,4; Si libre 20–30 GHz con pérdida · <span class="verdict">REFUTADA F3</span></td>
+                        <td>Termo-óptico τ≥1 µs (20× lento vs 50 ns); resonadores pasivos LTI; índice genérico es consecuencia de Pockels. Reabrir: solo como trim DC.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-R08</code></td>
+                        <td>Con 10 mW se alcanza 6,97 bits</td>
+                        <td>4 b −5,88 dBm (0,322 V); 6 b +0,15 dBm (0,644 V); 6,97 b +3,08 dBm (0,902 V, falla F2) · <span class="verdict">REFUTADA F5</span></td>
+                        <td>Shot domina (159 vs 32 nA a 10 mW); B∝P<sub>RF</sub>; 20 dB por década. Reabrir: más luz (100 mW) o menor B<sub>ch</sub>.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-R09</code></td>
+                        <td>Con 100 mW se alcanza 6,97 bits con margen</td>
+                        <td>6,97 b a −2,01 dBm (0,502 V vs 0,504 V); I<sub>DC</sub>≈32 mA; bandas A 98,3 / B 198,5 / C 55,1 / D 19,8 mW · <span class="verdict">SOBREVIVE F5</span></td>
+                        <td>Shot y F2 dejan 6,97 bits justo en el borde; riesgo fotorrefractivo. Reabrir: fotodiodo de alta potencia y verificación experimental, o aceptar 6 bits.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-R10</code></td>
+                        <td>Los umbrales go/no-go de la variante son X e Y</td>
+                        <td>X<sub>min</sub> 25,84; X<sub>go</sub> 37,88; X<sub>ref</sub> 43,72 dB; Y<sub>go</sub> 10; Y<sub>max</sub> 15,5; Y<sub>10mW</sub> 5,5; Y<sub>ref</sub> 4,1 dB; G0–G7 · <span class="verdict">SOBREVIVE F5</span></td>
+                        <td>X = SNDR<sub>det</sub> (solo ruido de detección); Y = pérdida óptica total; puertas en orden; tolerancia 0,01 dB. Reabrir: T3/T4.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-R11</code></td>
+                        <td>El punto base de T1-b (10 mW, 4 dB, 0 dBm) autoriza hardware</td>
+                        <td>37,58 dB (5,95 b) CONDICIONAL; +0,15 dBm → 37,88 GO (frontera); 100 mW/10 dB → 41,68 GO; 100 mW/4 dB/−2 dBm → 43,74 GO · <span class="verdict">REFUTADA F5</span></td>
+                        <td>El punto base queda 0,28 dB bajo X<sub>go</sub>. Reabrir: subir P<sub>L</sub> o reducir pérdida total.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-R12</code></td>
+                        <td>La separación datos/control se resuelve en frecuencia con diplexer</td>
+                        <td>control DC–656 MHz (6 b+6 dB) o ≤1,31 GHz (4 b); 43,88/31,8 dBc; f<sub>c</sub>=400 MHz: 52,5/48,4 dB; degradación 0,97 dB · <span class="verdict">SOBREVIVE F5</span></td>
+                        <td>Diplexer/bias tee en el electrodo; TIA paso bajo; filtros de 2.º orden. Reabrir: 3.er orden para 0,10 dB; verificar en hardware.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-R13</code></td>
+                        <td>El control puede modular el mismo electrodo sin límite de excursión</td>
+                        <td>0,204 V pico (6 b); 0,146 V pico (6,97 b); 0,408 V pico (4 b) · <span class="verdict">REFUTADA F5</span></td>
+                        <td>Offset DC por auto-mezcla del tono de control en el electrodo compartido. Reabrir: camino físico separado (segundo electrodo/brazo).</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-R14</code></td>
+                        <td>TDM o polarización pueden separar datos y control</td>
+                        <td>TDM: ER 20–30 dB &lt; 43,88 dBc; IL 1–3 dB vs Y<sub>go</sub>=10; polarización: PER 20–30 dB; V<sub>π_TM</sub>=14,3 V=3,58× · <span class="verdict">REFUTADA F5</span></td>
+                        <td>TDM suma latencia; polarización no alcanza PER y LiNbO₃ no es doble polarización; WDM suma 231 colisiones. Reabrir: conmutador de mayor ER o material con V<sub>π_TM</sub> comparable.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-D06</code></td>
+                        <td>La lectura homodina con LO compartido conserva el signo y cancela deriva</td>
+                        <td>margen ±90°; CMRR ≥25,84 dB (L/E<sub>0</sub>=1), ≥45,84 (10); 3 componentes, no 64 · <span class="verdict">SOBREVIVE F2</span></td>
+                        <td>El LO derivado del mismo láser cancela la deriva absoluta; solo cuenta la diferencial; cos(Δφ)&gt;0 da signo.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-R15</code></td>
+                        <td>La variante RF-óptica tiene ventaja frente a la línea base digital</td>
+                        <td>T4 no ejecutado; sin latencia/energía del software · <span class="verdict">NO MEDIDA F6</span></td>
+                        <td>Sin línea base no puede afirmarse ventaja; el software es exacto y el IFM es su rival. Reabrir: ejecutar T4 con la misma operación y plataforma.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p class="tabla-num">Tabla 9. Bloque 4.5 — variante RF-óptica completa (T0b–T0g, T1b, T5).</p>
+
+                  <h3>4.6 Información y lenguaje</h3>
+                  <p>
+                    El bloque de método explica por qué los errores anteriores sobrevivieron tanto tiempo. El dossier
+                    maestro son dos documentos empalmados: 18 números de sección repetidos (16 con contenido
+                    distinto), 397 marcas, 169 altas, 6 pares en conflicto y 29 documentos con 4.748 párrafos; las
+                    correcciones se añadían al final en vez de editarse en el lugar, y el bloque correctivo reiniciaba
+                    la numeración en §2.1. La palabra «bits» designaba tres magnitudes distintas (9,5 / 84,8 / 203 /
+                    855); Catalan aparecía en §1.3 y n! en §3.2, a 900 párrafos de distancia; «pasivo» convivía con
+                    «producto de señales»; y la verdad lógica del Oct-it dependía de dónde se leyera a lo largo de la
+                    guía, porque r = A₀·e^(−αx) no tenía plano de referencia fijo. El isomorfismo físico con Lisp se
+                    corta en el ADC: una vez digitalizada la señal, la onda deja de participar. La novedad amplia de
+                    «geometría como algoritmo» ya estaba anticipada por <em>Nature Communications</em> 2025
+                    (s41467-025-63486-z), que publica cómputo matricial analógico en redes multipuerto de microondas.
+                    Y el veredicto de cierre (V2-D10) es explícito: ningún caso de uso exige no-asociatividad; la
+                    agrupación es una firma de verificación, no una prestación; el IFM es el único caso con cliente y
+                    no la necesita.
+                  </p>
+
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Lo que se afirmaba</th>
+                        <th>Número / veredicto</th>
+                        <th>Mecanismo y reapertura</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>V1-B14</code></td>
+                        <td>Isomorfismo físico entre el intérprete Lisp y el campo EM tras el ADC</td>
+                        <td>Una vez digitalizada la señal, el procesamiento es digital · <span class="verdict">REFUTADA F1</span></td>
+                        <td>La onda deja de participar: falacia de composición. La capa Lisp es software convencional.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-C01</code></td>
+                        <td>El dossier maestro es un documento único y coherente</td>
+                        <td>18 números repetidos (16 distintos); 397 marcas; 169 altas; 6 pares en conflicto; 29 docs / 4.748 párrafos · <span class="verdict">REFUTADA F6</span></td>
+                        <td>Correcciones añadidas al final; el bloque correctivo reinicia numeración. Reabrir: renumerar como §11.x y corregir en el lugar.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-C02</code></td>
+                        <td>El valor lógico del Oct-it está determinado por (r,θ) y r=A₀·e^(−αx)</td>
+                        <td>La misma proposición cambia de verdad según dónde se lea · <span class="verdict">REFUTADA F1</span></td>
+                        <td>Falta plano de referencia fijo. Reabrir: declarar el plano (la foto contextual congelada ya lo permite).</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-C03</code></td>
+                        <td>Procesamiento pasivo sin componente activo y núcleo que multiplica señales</td>
+                        <td>Red pasiva y lineal ⇒ operadores lineales fijos; x·y es bilineal · <span class="verdict">REFUTADA F1</span></td>
+                        <td>No hay producto sin elemento no lineal (K1). Reabrir: acotar «pasivo» a la propagación y añadir nodo no lineal.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-C04</code></td>
+                        <td>La palabra «bits» designa una sola magnitud</td>
+                        <td>9,5 / 84,8 / 203 / 855 bits (capacidad, agrupamientos, ordenamientos, agregado) · <span class="verdict">REFUTADA F1</span></td>
+                        <td>Colisión de unidades. Reabrir: declarar qué se cuenta y usar «bits recuperables» solo para Shannon.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-C05</code></td>
+                        <td>Catalan describe la densidad y, a la vez, n! la describe</td>
+                        <td>§1.3 frente a §3.2, 900 párrafos de distancia · <span class="verdict">REFUTADA F1</span></td>
+                        <td>Dos afirmaciones incompatibles en el mismo documento (K4). Reabrir: reescribir §1.3 con n! y remitir a §3.2.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V1-C06</code></td>
+                        <td>No hay contradicciones entre documentos del proyecto</td>
+                        <td>K1–K6: pasivo/producto; Maxwell/no-asoc; cardinalidades; Catalan/n!; 4×/86 bits; no-cuántico/Berry · <span class="verdict">REFUTADA F6</span></td>
+                        <td>Pares en conflicto en 4/3/2/2/2/2 documentos. Reabrir: aplicar parches P1–P10 y verificar con linter.</td>
+                      </tr>
+                      <tr>
+                        <td><code>V2-D10</code></td>
+                        <td>El proyecto puede sostener la tesis original (agrupación como prestación)</td>
+                        <td>0 casos de uso que exijan no-asociatividad; agrupación = firma de verificación; T4 no hecho · <span class="verdict">REFUTADA F6</span></td>
+                        <td>Decisión registrada el 17-12-2026. Reabrir: nuevo caso de uso que exija agrupación y supere la línea base digital.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p class="tabla-num">Tabla 10. Bloque 4.6 — información, lenguaje, contradicciones y método.</p>
+
+                  <figure class="figura">
+                    <img
+                      src="/img/tecnica/cod-fig-taxonomia.svg"
+                      alt="Gráfico de barras de las categorías de fallo F1 a F6: F5 con 25 entradas, F2 con 16, F1 con 12, F6 con 6, F3 y F4 con 2 cada una"
+                      style="width: 100%; height: auto" />
+                    <figcaption>
+                      Figura 2. Taxonomía F1–F6: 63 entradas por categoría. Fuente: <code>ledger_fallos.csv</code>,
+                      generada por <code>figuras_paper.py</code>.
+                    </figcaption>
+                  </figure>
+
+                  <h2 id="s5">5. Síntesis: el embudo y lo que sobrevive</h2>
+
+                  <h3>5.1 El embudo de fallos</h3>
+                  <p>
+                    La figura 3 resume el recorrido en cuatro niveles. <strong>Nivel 0 — la idea original:</strong>
+                    una estructura pasiva de geometría fija ejecuta una operación no asociativa; cae por F2, porque una
+                    red pasiva es un operador lineal y la composición de operadores lineales es asociativa (residual
+                    1,2×10⁻¹⁶). <strong>Nivel 1 — los rescates:</strong> octoniones y tres portadoras (caen por
+                    aritmética y por Artin), RF-MEMS en vuelo (3–5 órdenes), lectura QND a 300 K (≈ 2.600
+                    fotones/modo), Lorenz con red pasiva (lineal vs no lineal), figuras generadas por IA (no hay
+                    medición), novedad amplia (anticipada). <strong>Nivel 2 — nodo bilineal y cascada:</strong> el
+                    mezclador mueve la banda; r³; O(ε²); −8,5 dB/nodo; colapso en L = 5; activo con 768 mezcladores a
+                    12 nodos; 64 productos por nodo; la línea base LTI iguala en estacionario. <strong>Nivel 3 — la
+                    variante RF-óptica:</strong> el fotodiodo da bilinealidad, pero 231 colisiones WDM, fase ~80.583×,
+                    shot noise; 10 mW no alcanza 6,97 bits ni con pérdida 0 dB; 100 mW lo logra solo en el límite de
+                    F2; control y datos añaden 0,204 V pico y 43,88 dBc. <strong>Nivel 4 — el residuo:</strong> IFM
+                    fotónico condicional, umbrales y método. No es la tesis original.
+                  </p>
+
+                  <h3>5.2 Lo que sobrevive: 15 entradas</h3>
+                  <p>
+                    De las 63 entradas, 15 tienen veredicto SOBREVIVE. Ninguna es la tesis original. Se agrupan en
+                    cuatro familias:
+                  </p>
+                  <ul>
+                    <li>
+                      <strong>Álgebra y geometría (V1-A10, A11, A12):</strong> la aplicación x ↦ L_x no es
+                      homomorfismo; las identidades de Moufang; el hecho de que el núcleo pasivo es un filtro. Son
+                      hechos negativos que sostienen el requisito de bilinealidad.
+                    </li>
+                    <li>
+                      <strong>Teoría (V2-D01, D06, D07, D08, D09):</strong> los cuatro hechos del piso; el lector
+                      homodino con LO compartido; el techo de precisión (ENOB, ε ≤ 2,55 %, aislamiento ≥ 25,84 dBc);
+                      la versión honesta de H-C; y el IFM fotónico como único caso con cliente.
+                    </li>
+                    <li>
+                      <strong>RF-óptica (V2-R01, R04, R05, R06, R09, R10, R12):</strong> el fotodiodo bilineal; el MZM
+                      LiNbO₃ cubre WR-90; los límites de V<sub>pp</sub>; la fase submicrómétrica; 100 mW para 6,97
+                      bits en el límite; la tabla go/no-go; la separación datos/control en frecuencia.
+                    </li>
+                    <li>
+                      <strong>Método:</strong> pre-registro, triage C1–C4, «una sola voz», scripts T0–T5 reproducibles
+                      y la regla de separar papel, simulación y medición.
+                    </li>
+                  </ul>
+
+                  <h3>5.3 El IFM fotónico condicional</h3>
+                  <p>
+                    El único caso de uso con cliente es un medidor instantáneo de frecuencia (IFM) fotónico para
+                    receptores de alerta radar (RWR): entrada RF nativa, latencia crítica (&lt; 50 ns), 6 bits. El
+                    presupuesto lo deja como <strong>condicional</strong>: banda A (10 GHz, WR-90, 8,2–12,4 GHz,
+                    B<sub>ch</sub> = 24,7 MHz con orden de Golomb 8); 6 bits bastan (0,8 % RMS ≈ 6,97 bits); con 10 mW
+                    hace falta L<sub>total</sub> ≤ 10 dB para GO con margen; 6,97 bits exigen 100 mW y
+                    L<sub>total</sub> ≤ 4,1 dB (P<sub>RF</sub> ≈ −2 dBm), con V<sub>pp</sub> ≤ 0,705 V (6 b) y control
+                    con filtros de 2.º orden. No requiere no-asociatividad. Y depende de T4: la línea base digital no
+                    se ejecutó.
+                  </p>
+
+                  <h3>5.4 Umbrales reutilizables</h3>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Umbral</th>
+                        <th>Valor</th>
+                        <th>Qué significa</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>ENOB</td><td>(SNDR − 1,76) / 6,02</td><td>Bits efectivos a partir de la relación señal/ruido de distorsión</td></tr>
+                      <tr><td>ε por nodo</td><td>≤ 2,55 % (4 b, d=2); ≤ 1,28 % (5 b); ≤ 0,64 % (6 b)</td><td>Desbalance relativo admisible; acumulación N·ε</td></tr>
+                      <tr><td>Aislamiento</td><td>≥ 25,84 dBc; 31,8 dBc con 6 dB de margen</td><td>Separación mínima entre canales o entre datos y control</td></tr>
+                      <tr><td>X<sub>min</sub> / X<sub>go</sub> / X<sub>ref</sub></td><td>25,84 / 37,88 / 43,72 dB</td><td>SNDR<sub>det</sub> mínimo, umbral GO y referencia</td></tr>
+                      <tr><td>Y<sub>go</sub> / Y<sub>max</sub> / Y<sub>10mW</sub> / Y<sub>ref</sub></td><td>10 / 15,5 / 5,5 / 4,1 dB</td><td>Pérdida óptica total admisible según escenario</td></tr>
+                      <tr><td>V<sub>pp</sub> del MZM</td><td>1,409 / 0,705 / 0,504 V (4 / 6 / 6,97 b, V<sub>π</sub>=4 V)</td><td>Límite de linealidad (HD3 ≈ x²/6)</td></tr>
+                      <tr><td>Control</td><td>≤ 0,204 V pico (6 b); 0,146 V (6,97 b); 0,408 V (4 b)</td><td>Excursión máxima en electrodo compartido</td></tr>
+                      <tr><td>CMRR</td><td>≥ 25,84 dB (L/E<sub>0</sub>=1); ≥ 45,84 dB (10)</td><td>Rechazo de modo común del lector homodino</td></tr>
+                      <tr><td>Fanout</td><td>1,10 dB de overhead</td><td>Pérdida de reparto y combinación de 64 caminos</td></tr>
+                      <tr><td>Márgenes de fase</td><td>±50° / ±90°</td><td>Tolerancia de fase del lector coherente</td></tr>
+                      <tr><td>Tabla de Fano</td><td>64 coeficientes (no 512)</td><td>Un destino por producto; lectura coherente obligatoria</td></tr>
+                      <tr><td>Q de resonadores</td><td>≤ 3142 (50 ns @10 GHz); ≤ 405 (canal 24,7 MHz); ≤ 2,4 (span 4,2 GHz)</td><td>Límites de ancho de banda y tiempo</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="tabla-num">Tabla 11. Umbrales reutilizables del caso (T3).</p>
+
+                  <h3>5.5 Lo que no sobrevive</h3>
+                  <p>
+                    Se descartan: la tesis original; la no-asociatividad como objetivo; la agrupación como prestación;
+                    los octoniones como centro; la «bilinealidad» como bandera; la geometría como algoritmo en su
+                    formulación amplia; WDM sin colisiones; el umbral de −35 dBc; el computador general; la lectura
+                    cuántica a 300 K; Lorenz; las cifras de 86,8/203 bits; el isomorfismo con Lisp; y la novedad de
+                    «geometría como algoritmo» como reivindicación de prioridad.
+                  </p>
+
+                  <figure class="figura">
+                    <img
+                      src="/img/tecnica/cod-hero.svg"
+                      alt="Ilustración abstracta de ondas estacionarias sobre una guía de ondas, tema oscuro"
+                      style="width: 100%; height: auto" />
+                    <figcaption>
+                      Figura 3 (emblema). Ondas estacionarias sobre una guía: la metáfora del nivel 0 del embudo.
+                      Generada por <code>figuras_paper.py</code>.
+                    </figcaption>
+                  </figure>
+
+                  <h2 id="s6">6. Por qué falló el camino</h2>
+                  <p>
+                    El análisis de método se apoya en la distribución de categorías: F5 (presupuesto) es la más
+                    numerosa (25/63), pero F1 + F6 (error de categoría y fallo de método) suman 18/63 y explican por
+                    qué el programa tardó tanto en ver el límite. Hay cinco patrones.
+                  </p>
+                  <ol>
+                    <li>
+                      <strong>Reparación sucesiva.</strong> Cada fallo de presupuesto se intentó resolver con una
+                      nueva capa conceptual en lugar de aceptar el límite: geometría → octoniones → MEMS en vuelo →
+                      QND a 300 K → Lorenz → nodo bilineal → variante RF-óptica. Cada capa era más sofisticada y
+                      llegaba un paso más lejos antes de chocar. El patrón es el de un programa que sobrevive porque
+                      desplaza el obstáculo, no porque lo resuelva.
+                    </li>
+                    <li>
+                      <strong>Errores de categoría.</strong> No-conmutatividad confundida con no-asociatividad;
+                      estados confundidos con información; «pasivo» conviviendo con «producto de señales»; formalismo
+                      confundido con mecanismo (Lisp, geometría). Son 12 entradas F1, la mayoría REFUTADA.
+                    </li>
+                    <li>
+                      <strong>Ausencia de línea base.</strong> La comparación decisiva contra un filtro LTI fijo se
+                      hizo tarde (prueba I) y en estacionario dio idénticos (2,87 % vs 2,85 %). La línea base digital
+                      (T4) nunca se ejecutó. Sin ella, la afirmación correcta no es «no hay ventaja», sino «no hay
+                      ventaja demostrada».
+                    </li>
+                    <li>
+                      <strong>Presupuestos ignorados.</strong> Pérdida, ruido, colisiones, potencia y linealidad se
+                      calcularon a menudo después de dibujar la geometría. El resultado es una colección de cifras que
+                      no cierran por 3–5 órdenes (MEMS), por 20 dB (Beer-Lambert), por 231 colisiones (WDM) o por
+                      0,28 dB (punto base de T5).
+                    </li>
+                    <li>
+                      <strong>Evidencia y método.</strong> Figuras generadas por IA presentadas como figuras
+                      técnicas; 0 curvas S medidas; sin VNA; prototipo CNC no fabricado; dossier maestro empalmado con
+                      18 secciones repetidas; sin pre-registro hasta V2. La novedad amplia ya estaba anticipada por
+                      <em>Nature Communications</em> 2025 (s41467-025-63486-z).
+                    </li>
+                  </ol>
+
+                  <h2 id="s7">7. Lecciones y lista de verificación</h2>
+                  <p>
+                    Diez reglas, cada una con su ejemplo tomado del caso. Sirven para cualquier propuesta de cómputo
+                    analógico RF o fotónico.
+                  </p>
+                  <ol>
+                    <li>
+                      <strong>Escribir la hipótesis como predicado falsable, con cuantificadores explícitos.</strong>
+                      «Para todo A,B,C» es falso en 𝕆 (V1-A01); la forma correcta es existencial.
+                    </li>
+                    <li>
+                      <strong>Separar linealidad de no linealidad antes de hablar de álgebra.</strong> Si el mecanismo
+                      es LTI, la geometría no cambia el álgebra (V1-A03, V2-D01).
+                    </li>
+                    <li>
+                      <strong>Contar generadores antes de contar portadoras.</strong> Artin: dos generadores no bastan
+                      (V1-A02).
+                    </li>
+                    <li>
+                      <strong>Poner la línea base antes del prototipo.</strong> En estacionario, LTI iguala a COD
+                      (V1-B13I); T4 sigue pendiente (V2-R15).
+                    </li>
+                    <li>
+                      <strong>Hacer el presupuesto de potencia y ruido en papel antes de la geometría.</strong>
+                      Beer-Lambert de 20 dB son 9,82 m (V1-B06); 10 mW no dan 6,97 bits (V2-R08).
+                    </li>
+                    <li>
+                      <strong>Contar colisiones, no canales.</strong> WDM separa portadoras, no productos de mezcla:
+                      231 colisiones en el nodo 2 (V2-R02).
+                    </li>
+                    <li>
+                      <strong>Distinguir sensibilidad de fase de sensibilidad de amplitud.</strong> La fase es
+                      ~80.583× más sensible (V2-R03); el homodino con LO compartido solo cancela la deriva absoluta
+                      (V2-D06).
+                    </li>
+                    <li>
+                      <strong>Etiquetar cada número con su nivel de evidencia</strong> —teorema, papel, simulación,
+                      medición, reportado— y no mezclarlos (sección 2.4).
+                    </li>
+                    <li>
+                      <strong>Congelar fuentes y registrar hashes antes de editar.</strong> El incidente del linter
+                      muestra lo fácil que es perder un informe (sección 2.5); el dossier empalmado muestra lo fácil
+                      que es que un documento se contradiga a sí mismo (V1-C01).
+                    </li>
+                    <li>
+                      <strong>Declarar «qué lo reabriría» en cada veredicto.</strong> Sin esa condición, el veredicto
+                      es dogmático; con ella, el caso queda abierto a otra forma de verlo.
+                    </li>
+                  </ol>
+                  <p>
+                    Si se insiste en el camino, el orden de medidas es: primero medir ε y aislamiento en hardware;
+                    después re-derivar el techo de T1 para 10 GHz/WR-90; después ejecutar T4 con la misma operación y
+                    plataforma declarada; solo entonces decidir si el IFM fotónico condicional tiene ventaja.
+                  </p>
+
+                  <h2 id="s8">8. Límites del caso</h2>
+                  <ul>
+                    <li>
+                      <strong>Caso único.</strong> Un programa y un equipo; no prueba que todo cómputo analógico RF
+                      sea inviable. Prueba que <em>este</em> camino, con estas hipótesis, no sostiene su tesis.
+                    </li>
+                    <li>
+                      <strong>Papel y simulación, no laboratorio.</strong> Muchas cifras son de cálculo de papel o de
+                      simulación; el artículo lo indica en cada tabla. No hay una sola medición de VNA.
+                    </li>
+                    <li>
+                      <strong>T4 no hecho.</strong> La afirmación «no hay ventaja» queda como «no demostrada», no como
+                      refutada (V2-R15).
+                    </li>
+                    <li>
+                      <strong>Re-derivación pendiente.</strong> La tabla de techo de T1 para 10 GHz/WR-90 está
+                      pendiente; se declara.
+                    </li>
+                    <li>
+                      <strong>Sesgo de cierre.</strong> El estudio se hace después de decidir cerrar; resultado y
+                      decisión se separan en la sección 2.5.
+                    </li>
+                    <li>
+                      <strong>Entorno.</strong> Dos scripts de v1 no se re-ejecutaron por fallos de entorno (DLL
+                      CSXCAD; ruta de escritorio); openEMS no se re-simuló; 13 + 4 entradas quedan como «reportado por
+                      auditoría» y se etiquetan como tales.
+                    </li>
+                  </ul>
+
+                  <h2 id="s9">9. Conclusión</h2>
+                  <p>
+                    El camino COD / COD-V2 no murió por falta de imaginación ni por un error de cálculo aislado. Murió
+                    en el nivel 0: una red pasiva lineal es un operador lineal y la composición de operadores lineales
+                    es asociativa. Todo lo demás —octoniones, MEMS, QND, Lorenz, nodos bilineales, fotónica de
+                    microondas— fue un intento de añadir la no linealidad que faltaba, y cada intento pagó un precio
+                    que el presupuesto no cubrió. De las 63 entradas extraídas, 40 se refutan, 2 son imposibles, 5 son
+                    inviables, 1 no se midió y 15 sobreviven como condiciones, umbrales o herramientas. La tesis
+                    original no está entre las 15.
+                  </p>
+                  <p>
+                    Lo que queda es útil y honesto: un IFM fotónico condicional, una tabla de umbrales que se puede
+                    reutilizar en cualquier propuesta de cómputo analógico RF o fotónico, un método de pre-registro y
+                    una taxonomía de fallos que permite reconocer el patrón en otros proyectos. La lección más
+                    transferible es breve: <strong>la geometría no es computación por sí sola; es un filtro hasta que
+                    alguien paga el precio de la no linealidad, y ese precio, en este camino, no cerró</strong>.
+                  </p>
+
+                  <hr />
+
+                  <a class="anexo-cta" href="/pages/blog/tecnica/cod-paper-caso-anexo.html">
+                    <strong>→ Anexos del paper</strong> (Apéndice A: tabla maestra de las 63 entradas; Apéndice B:
+                    contradicciones internas; Apéndice C: reproducibilidad y scripts; Apéndice D: glosario; Apéndice E:
+                    cronología y trazabilidad).
+                  </a>
+
+                  <p style="font-size: 0.9em; color: var(--color-neutral)">
+                    Suplemento de datos: <a href="/pages/blog/tecnica/cod-paper-caso-ledger.csv">ledger_fallos.csv</a>
+                    (63 entradas, UTF-8 con BOM). Scripts de verificación y logs: se adjuntan con el paquete de
+                    publicación. Licencia propuesta: texto CC BY 4.0, código MIT (pendiente de confirmar).
+                  </p>
+
+                  <!--fin-->
+                </div>
+              </div>
+            </div>
+            <section
+              class="blog-subscription"
+              style="
+                margin-top: var(--spacing-3xl);
+                background: var(--color-mid);
+                padding: var(--spacing-2xl);
+                border-radius: 12px;
+                text-align: center;
+              ">
+              <nav class="share-footer" aria-label="Compartir página">
+                <a
+                  href="https://www.facebook.com/sharer/sharer.php?u=https://resonancias.pages.dev/pages/blog/tecnica/cod-paper-caso.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="share-btn facebook"
+                  title="Compartir en Facebook"
+                  aria-label="Compartir en Facebook">
+                  <i class="fa-brands fa-facebook"></i>
+                </a>
+                <a
+                  href="https://twitter.com/intent/tweet?url=https://resonancias.pages.dev/pages/blog/tecnica/cod-paper-caso.html&text="
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="share-btn twitter"
+                  title="Compartir en X"
+                  aria-label="Compartir en X">
+                  <i class="fa-brands fa-x-twitter"></i>
+                </a>
+
+                <a
+                  href="https://api.whatsapp.com/send?text=https://resonancias.pages.dev/pages/blog/tecnica/cod-paper-caso.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="share-btn whatsapp"
+                  title="Compartir en WhatsApp"
+                  aria-label="Compartir en WhatsApp">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a
+                  href="https://bsky.app/intent/compose?text=https://resonancias.pages.dev/pages/blog/tecnica/cod-paper-caso.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="share-btn bluesky"
+                  title="Compartir en Bluesky"
+                  aria-label="Compartir en Bluesky">
+                  <i class="fa-brands fa-bluesky"></i>
+                </a>
+              </nav>
+              <h3 style="color: var(--color-dark); margin-bottom: var(--spacing-md); font-size: var(--font-size-2xl)">
+                Comparte en tus redes
+              </h3>
+              <h4>Suscríbete</h4>
+
+              <p
+                style="
+                  color: var(--color-warm);
+                  margin-bottom: var(--spacing-xl);
+                  max-width: 500px;
+                  margin-left: auto;
+                  margin-right: auto;
+                  line-height: 1.6;
+                ">
+                Recibe notificaciones cuando publique nuevos ensayos y reflexiones. Sin spam, solo contenido de calidad.
+              </p>
+              <div
+                style="
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  gap: var(--spacing-md);
+                  max-width: 400px;
+                  margin: 0 auto;
+                  flex-wrap: wrap;
+                ">
+                <a
+                  href="/pages/contacto.html"
+                  style="
+                    background: var(--color-secondary);
+                    color: var(--color-light);
+                    border: none;
+                    padding: var(--spacing-md) var(--spacing-xl);
+                    border-radius: 8px;
+                    font-weight: 600;
+                    text-decoration: none;
+                    cursor: pointer;
+                    transition: all var(--transition-fast);
+                    display: inline-flex;
+                    align-items: center;
+                    gap: var(--spacing-sm);
+                  "
+                  onmouseover="
+                    this.style.background = 'var(--color-warm)';
+                    this.style.transform = 'translateY(-2px)';
+                  "
+                  onmouseout="
+                    this.style.background = 'var(--color-secondary)';
+                    this.style.transform = 'translateY(0)';
+                  ">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  Contáctame
+                </a>
+              </div>
+              <p style="font-size: var(--font-size-sm); color: var(--color-neutral); margin-top: var(--spacing-md)">
+                * Puedes darte de baja en cualquier momento
+              </p>
+            </section>
+
+            <footer
+              style="
+                margin-top: var(--spacing-2xl);
+                padding-top: var(--spacing-xl);
+                border-top: 1px solid var(--color-mid);
+              ">
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  flex-wrap: wrap;
+                  gap: var(--spacing-md);
+                ">
+                <div>📅 17/12/2026 · Borrador F4 (ES)</div>
+                <div style="display: flex; gap: var(--spacing-sm)">
+                  <a
+                    href="/pages/blog/tecnica/cod-paper-caso-anexo.html"
+                    style="color: var(--color-secondary); text-decoration: none; font-weight: 600">
+                    Anexos →
+                  </a>
+                  <a
+                    href="/pages/blog/tecnica/Tecnica.html"
+                    style="color: var(--color-secondary); text-decoration: none; font-weight: 600; margin-left: 1em">
+                    ← Volver a Técnica
+                  </a>
+                </div>
+              </div>
+            </footer>
+          </div>
+        </article>
+      </div>
+    </main>
+    <!-- Footer -->
+    <a href="#main-content" class="back-to-top" aria-label="Volver arriba">
+      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </a>
+    <footer class="footer" role="contentinfo">
+      <div class="footer-content">
+        <p>© 2026 RESONANCIAS · Todos los derechos reservados</p>
+      </div>
+    </footer>
+  </body>
+</html>
